@@ -25,6 +25,7 @@ import { playerToken, readPreference, writePreference } from "./identity";
 
 const token = playerToken();
 const practice = (import.meta as ImportMeta & { env: { MODE: string } }).env.MODE === "practice";
+const StudyCenter = React.lazy(() => import("./StudyCenter"));
 const byId = new Map(songs.map((s) => [s.id, s]));
 type Entry = { create: boolean; code: string; role: Role };
 
@@ -36,7 +37,7 @@ function App() {
   const [code, setCode] = useState(
     new URLSearchParams(location.search).get("room") || "",
   );
-  const [tab, setTab] = useState<"play" | "library">("play");
+  const [tab, setTab] = useState<"play" | "library" | "study">(practice ? "study" : "play");
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -331,11 +332,13 @@ function App() {
           <span>KARUTA</span>
         </a>
         <nav>
+          {practice && <button className={tab === "study" ? "active" : ""} disabled={!!room}
+            onClick={() => setTab("study")}>记忆训练</button>}
           <button
             className={tab === "play" ? "active" : ""}
             onClick={() => setTab("play")}
           >
-            {practice ? "练习" : "对局"}
+            {practice ? "模拟比赛" : "对局"}
           </button>
           <button
             className={tab === "library" ? "active" : ""}
@@ -347,7 +350,8 @@ function App() {
         </nav>
         <span className="demo">{practice ? "本地练习 · 离线" : "DEMO 01"}</span>
       </header>
-      <main className={tab === "play" && !idle ? "in-match" : ""}>
+      {tab === "study" ? <main><React.Suspense fallback={<p>正在打开训练区…</p>}><StudyCenter /></React.Suspense></main>
+      : <main className={tab === "play" && !idle ? "in-match" : ""}>
         {(tab === "library" || room) && (
           <div className="page-heading">
             <h1>{tab === "library" ? "曲库" : practice ? "练习室" : "对局室"}</h1>
@@ -765,7 +769,7 @@ function App() {
           </span>
           <span>{songs.length} 首曲目 · {practice ? "单人本地练习" : `${MIN_PLAYERS}–${MAX_PLAYERS} 位玩家`}</span>
         </footer>
-      </main>
+      </main>}
       <dialog ref={nicknameDialog} className="nickname-dialog" aria-labelledby="nickname-title" onCancel={() => setPendingEntry(null)}>
         <form onSubmit={e => {
           e.preventDefault();
