@@ -6,7 +6,7 @@ const configuredInterval = Number(pollingEnv.VITE_POLL_INTERVAL_MS || 1000);
 const activeInterval = Number.isFinite(configuredInterval) ? Math.max(500, configuredInterval) : 1000;
 
 export interface RoomConnection {
-  readonly transport?: "polling";
+  readonly transport?: "polling" | "local";
   readyState: number;
   send(data: string): void | Promise<void>;
   close(code?: number, reason?: string): void;
