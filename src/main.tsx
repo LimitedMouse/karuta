@@ -15,19 +15,22 @@ import {
   X,
 } from "lucide-react";
 import songs from "./songs.json";
-import { MAX_PLAYERS, MIN_PLAYERS, type RoomState, type Role } from "./shared";
+import { MAX_PLAYERS, MIN_PLAYERS, ROOM_CODE_PATTERN, type RoomState, type Role } from "./shared";
 import "./style.css";
 import { TeamRoster } from "./TeamRoster";
+import { apiUrl, assetUrl, roomUrl } from "./urls";
+import { connectRoom, type RoomConnection } from "./connection";
+import { useRoundAudio } from "./useRoundAudio";
+import { playerToken, readPreference, writePreference } from "./identity";
 
-const token = sessionStorage.getItem("karuta-token") || crypto.randomUUID();
-sessionStorage.setItem("karuta-token", token);
+const token = playerToken();
 const byId = new Map(songs.map((s) => [s.id, s]));
 type Entry = { create: boolean; code: string; role: Role };
 
 function App() {
   const [room, setRoom] = useState<RoomState | null>(null);
   const [name, setName] = useState(
-    localStorage.getItem("karuta-name") || "玩家",
+    readPreference("karuta-name") || "玩家",
   );
   const [code, setCode] = useState(
     new URLSearchParams(location.search).get("room") || "",
@@ -47,22 +50,17 @@ function App() {
   const [me, setMe] = useState("");
   const [latency, setLatency] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
-  const [audioStatus, setAudioStatus] = useState<"loading" | "ready" | "blocked" | "error">("ready");
-  const [audioAttempt, setAudioAttempt] = useState(0);
   const [actionPending, setActionPending] = useState(false);
-  const buffers = useRef(new Map<string, Promise<AudioBuffer>>());
-  const socket = useRef<WebSocket | null>(null);
+  const socket = useRef<RoomConnection | null>(null);
   const offset = useRef(0);
-  const audio = useRef<AudioContext | null>(null);
-  const source = useRef<AudioBufferSourceNode | null>(null);
-  const introSource = useRef<AudioBufferSourceNode | null>(null);
-  const gain = useRef<GainNode | null>(null);
   const leaveRequested = useRef(false);
+  const connectionGeneration = useRef(0);
   const retry = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const joinRef = useRef<(value: string) => void>(() => {});
   const retries = useRef(0);
   const actionSent = useRef(false);
   const player = room?.players.find((p) => p.id === me);
+  const { audioStatus, unlock, retryAudio } = useRoundAudio(room, connected, player?.tpzIntro, muted, volume, offset);
   const participants = room?.players.filter((p) => p.role === "player") ?? [];
   const spectators = room?.players.filter((p) => p.role === "spectator") ?? [];
   const host = room?.host === me;
@@ -92,95 +90,13 @@ function App() {
     return () => clearInterval(timer);
   }, []);
   useEffect(() => {
-    if (gain.current) gain.current.gain.value = muted ? 0 : volume / 100;
-  }, [muted, volume]);
-  useEffect(() => {
     if (room?.phase === "starting" || (room?.phase === "countdown" && room.round === 1)) {
       setTab("play");
       window.scrollTo(0, 0);
     }
-    source.current?.stop();
-    source.current = null;
-    introSource.current?.stop();
-    introSource.current = null;
-    setSelected(null);
-    let cancelled = false;
-    const controller = new AbortController();
-    const ctx = audio.current;
-    if (room && connected && ["starting", "countdown", "playing"].includes(room.phase)) {
-      if (!ctx || ctx.state !== "running") {
-        setAudioStatus("blocked");
-      } else if (!room.audio) {
-        setAudioStatus("error");
-      } else {
-        const url = room.audio;
-        const startsAt = room.startsAt;
-        const duration = room.duration;
-        const audioOffset = room.audioOffset;
-        setAudioStatus("loading");
-        const load = (asset: string) => {
-          let pending = buffers.current.get(asset);
-          if (pending) return pending;
-          // Decode during countdown; late joins seek to the shared server clock.
-          pending = fetch(asset).then(async (response) => {
-            if (!response.ok) throw new Error("Audio download failed");
-            return ctx.decodeAudioData(await response.arrayBuffer());
-          });
-          buffers.current.set(asset, pending);
-          if (buffers.current.size > 4) {
-            buffers.current.delete(buffers.current.keys().next().value!);
-          }
-          pending.catch(() => buffers.current.delete(asset));
-          return pending;
-        };
-        Promise.all([load(url), player?.tpzIntro ? load("/audio/tpz-intro.mp3") : null]).then(([buffer, intro]) => {
-          if (cancelled) return;
-          if (ctx.state !== "running") {
-            setAudioStatus("blocked");
-            return;
-          }
-          const elapsed = (Date.now() + offset.current - startsAt) / 1000;
-          const introDuration = intro?.duration ?? 0;
-          const clock = ctx.currentTime;
-          // Anchor both clips to the round clock so phase changes and retries resume in place.
-          if (intro && elapsed < introDuration && elapsed < duration) {
-            const introSeek = Math.max(0, elapsed);
-            const node = ctx.createBufferSource();
-            node.buffer = intro;
-            node.connect(gain.current!);
-            node.start(clock + Math.max(0, -elapsed), introSeek,
-              Math.min(introDuration, duration) - introSeek);
-            introSource.current = node;
-          }
-          const played = Math.max(0, elapsed - introDuration);
-          const seek = audioOffset + played;
-          const remaining = Math.min(duration - Math.max(introDuration, elapsed), buffer.duration - seek);
-          setAudioStatus("ready");
-          if (remaining <= 0) return;
-          const node = ctx.createBufferSource();
-          node.buffer = buffer;
-          node.connect(gain.current!);
-          node.start(clock + Math.max(0, introDuration - elapsed), seek, remaining);
-          source.current = node;
-          setAudioStatus("ready");
-        }).catch(() => {
-          if (!cancelled) setAudioStatus("error");
-        });
-        ctx.addEventListener("statechange", () => {
-          if (ctx.state !== "running") setAudioStatus("blocked");
-        }, { signal: controller.signal });
-      }
-    } else setAudioStatus("ready");
-    return () => {
-      cancelled = true;
-      controller.abort();
-      source.current?.stop();
-      source.current = null;
-      introSource.current?.stop();
-      introSource.current = null;
-    };
-  }, [room?.phase, room?.round, room?.audio, room?.startsAt, room?.duration, room?.audioOffset, player?.tpzIntro, audioAttempt, connected]);
+  }, [room?.phase, room?.round]);
   useEffect(() => {
+    setSelected(null);
     actionSent.current = false;
     setActionPending(false);
   }, [room?.round, room?.phase, connected]);
@@ -189,28 +105,19 @@ function App() {
       leaveRequested.current = true;
       clearTimeout(retry.current);
       socket.current?.close();
-      audio.current?.close();
     },
     [],
   );
 
-  async function unlock() {
-    if (!audio.current) {
-      audio.current = new AudioContext();
-      gain.current = audio.current.createGain();
-      gain.current.connect(audio.current.destination);
-      gain.current.gain.value = muted ? 0 : volume / 100;
-    }
-    await audio.current.resume();
-  }
   function send(message: object) {
     if (socket.current?.readyState === WebSocket.OPEN)
       socket.current.send(JSON.stringify(message));
   }
   async function join(value: string, nickname = name, desiredRole = role, reconnecting = false) {
-    value = value.trim().toUpperCase();
-    if (!/^[A-F0-9]{8}$/.test(value)) {
-      setError("请输入 8 位房间码");
+    const generation = ++connectionGeneration.current;
+    value = value.trim();
+    if (!ROOM_CODE_PATTERN.test(value)) {
+      setError("请输入 4 位数字房间码");
       return;
     }
     setBusy(true);
@@ -221,20 +128,21 @@ function App() {
     }
     setStatus(reconnecting ? "重新连接中" : "连接中");
     leaveRequested.current = false;
-    localStorage.setItem("karuta-name", nickname.trim());
+    writePreference("karuta-name", nickname.trim());
     const digest = await crypto.subtle.digest(
       "SHA-256",
       new TextEncoder().encode(token),
     );
+    if (leaveRequested.current || generation !== connectionGeneration.current) return;
     setMe(
       Array.from(new Uint8Array(digest), (b) =>
         b.toString(16).padStart(2, "0"),
       ).join(""),
     );
-    if (leaveRequested.current) return;
-    const ws = new WebSocket(`${location.protocol === "https:" ? "wss:" : "ws:"}//${location.host}/api/rooms/${value}?token=${encodeURIComponent(token)}&name=${encodeURIComponent(nickname)}&role=${desiredRole}`);
-    socket.current?.close();
+    const ws = connectRoom(value, token, nickname, desiredRole);
+    const previous = socket.current;
     socket.current = ws;
+    previous?.close();
     let opened = false;
     let clockSynced = false;
     let lastPong = Date.now();
@@ -263,15 +171,17 @@ function App() {
       setStatus("已连接");
       setCode(value);
       history.replaceState(null, "", `?room=${value}`);
-      ping();
-      document.addEventListener("visibilitychange", resume);
-      heartbeat = setInterval(() => {
-        if (document.visibilityState === "visible" && Date.now() - lastPong > 35000) {
-          ws.close(4000, "Heartbeat timeout");
-          return;
-        }
+      if (ws.transport !== "polling") {
         ping();
-      }, 10000);
+        document.addEventListener("visibilitychange", resume);
+        heartbeat = setInterval(() => {
+          if (document.visibilityState === "visible" && Date.now() - lastPong > 35000) {
+            ws.close(4000, "Heartbeat timeout");
+            return;
+          }
+          ping();
+        }, 10000);
+      }
     };
     ws.onmessage = (event) => {
       if (socket.current !== ws) return;
@@ -319,12 +229,12 @@ function App() {
     setBusy(true);
     setError("");
     setName(nickname.trim());
-    localStorage.setItem("karuta-name", nickname.trim());
+    writePreference("karuta-name", nickname.trim());
     try {
-      await unlock().catch(() => setAudioStatus("blocked"));
+      await unlock().catch(() => {});
       let value = entry.code;
       if (entry.create) {
-        const response = await fetch("/api/rooms", { method: "POST" });
+        const response = await fetch(apiUrl("/api/rooms"), { method: "POST", signal: AbortSignal.timeout(10000) });
         if (!response.ok) throw new Error();
         value = ((await response.json()) as { code: string }).code;
       }
@@ -337,8 +247,8 @@ function App() {
   function requestEntry(create: boolean) {
     if (busy) return;
     const entry: Entry = { create, code, role };
-    if (!create && !/^[A-F0-9]{8}$/.test(code.trim().toUpperCase())) {
-      setError("请输入 8 位房间码");
+    if (!create && !ROOM_CODE_PATTERN.test(code.trim())) {
+      setError("请输入 4 位数字房间码");
       return;
     }
     if (!name.trim() || name.trim() === "玩家") {
@@ -351,33 +261,50 @@ function App() {
     actionSent.current = true;
     setActionPending(true);
     if (card !== undefined) setSelected(card);
-    send(card === undefined ? { type: "skip", round: room.round } : { type: "guess", card, round: room.round });
+    send({ type: card === undefined ? "skip" : "guess", card, round: room.round, matchId: room.matchId });
   }
-  function leave() {
+  async function leave() {
+    if (leaveRequested.current) return;
     leaveRequested.current = true;
+    connectionGeneration.current++;
     clearTimeout(retry.current);
-    send({ type: "leave" });
-    socket.current?.close();
+    const current = socket.current;
     socket.current = null;
+    setBusy(true);
+    setStatus("正在退出");
+    try {
+      if (current?.readyState === 1) await current.send(JSON.stringify({ type: "leave" }));
+    } finally { current?.close(); }
     setRoom(null);
     setConnected(false);
     setBusy(false);
     setStatus("");
     setError("");
-    history.replaceState(null, "", "/");
+    history.replaceState(null, "", roomUrl());
   }
   async function copy() {
+    if (!room) return;
+    const value = room.code;
+    const fallback = () => {
+      const input = document.createElement("textarea");
+      input.value = value;
+      input.style.cssText = "position:fixed;top:0;left:0;opacity:0;";
+      document.body.appendChild(input);
+      input.select();
+      try { return document.execCommand("copy"); }
+      finally { input.remove(); }
+    };
     try {
-      await navigator.clipboard.writeText(
-        `${location.origin}/?room=${room!.code}`,
-      );
-      setStatus("邀请链接已复制");
+      // Toy's iframe does not grant clipboard-write; use the click gesture first.
+      if (!fallback()) await navigator.clipboard.writeText(value);
+      setError("");
+      setStatus("房间码已复制");
       setTimeout(
         () => setStatus(socket.current?.readyState === 1 ? "已连接" : "已断开"),
         1800,
       );
     } catch {
-      setError(`房间码：${room!.code}`);
+      window.prompt("自动复制被浏览器阻止，请复制房间码", value);
     }
   }
   const displayed =
@@ -390,7 +317,7 @@ function App() {
       <header className="header">
         <a
           className="brand"
-          href="/"
+          href={roomUrl()}
           onClick={(e) => {
             if (room) e.preventDefault();
           }}
@@ -468,10 +395,11 @@ function App() {
             >
               <input
                 aria-label="房间码"
-                placeholder="输入房间码"
+                placeholder="输入 4 位数字"
                 value={code}
-                maxLength={8}
-                onChange={(e) => setCode(e.target.value.toUpperCase())}
+                maxLength={4}
+                inputMode="numeric"
+                onChange={(e) => setCode(e.target.value)}
               />
               <button className="secondary" disabled={busy} type="submit">
                 {role === "spectator" ? "观战" : "加入"}
@@ -486,7 +414,7 @@ function App() {
               <div className="room-code">
                 <span>房间</span>
                 <strong>{room.code}</strong>
-                <button className="icon" title="复制邀请链接" onClick={copy}>
+                <button className="icon" title="复制房间码" aria-label="复制房间码" onClick={copy}>
                   <Copy size={16} />
                 </button>
               </div>
@@ -515,7 +443,7 @@ function App() {
                 <i />
                 {status} <small>{latency} ms</small>
               </span>
-              <button className="icon" title="退出房间" onClick={leave}>
+              <button className="icon" title="退出房间" disabled={busy} onClick={() => void leave()}>
                 <LogOut size={18} />
               </button>
             </section>
@@ -572,10 +500,10 @@ function App() {
                 <div className="rule-field">
                 <span className="rule-label">播放时长</span>
                 <div className="segments" aria-label="播放时长">
-                  {[30, 60].map((n) => (
+                  {[15, 30].map((n) => (
                     <button
                       key={n}
-                      disabled={!editable || !host || !connected || (room.randomStart && n === 60)}
+                      disabled={!editable || !host || !connected}
                       className={room.duration === n ? "selected" : ""}
                       onClick={() => send({ type: "settings", duration: n })}
                     >
@@ -622,7 +550,7 @@ function App() {
                       className={player?.ready ? "secondary" : "primary"}
                       disabled={!connected || (room.mode === "teams" && !room.teams.some(t => t.id === player.teamId))}
                       onClick={async () => {
-                        await unlock().catch(() => setAudioStatus("blocked"));
+                        await unlock().catch(() => {});
                         send({ type: "ready" });
                       }}
                     >
@@ -699,10 +627,7 @@ function App() {
                 )}
                 <div className="audio-tools">
                   {!idle && (audioStatus === "blocked" || audioStatus === "error") && (
-                    <button className="icon" title="重试播放" onClick={async () => {
-                      await unlock();
-                      setAudioAttempt((value) => value + 1);
-                    }}>
+                    <button className="icon" title="重试播放" onClick={() => void retryAudio()}>
                       <Play size={18} />
                     </button>
                   )}
@@ -768,7 +693,7 @@ function App() {
               <strong>{byId.get(selected)?.title}</strong>
               <span>{byId.get(selected)?.work}</span>
             </div>
-            <audio key={selected} controls preload="metadata" src={byId.get(selected)?.audio ?? undefined} />
+            <audio key={selected} controls preload="metadata" src={byId.get(selected)?.audio ? assetUrl(byId.get(selected)!.audio!) : undefined} />
             <button className="icon" title="关闭试听" onClick={() => setSelected(null)}><X size={18} /></button>
           </section>
         )}
@@ -803,7 +728,7 @@ function App() {
               >
                 <div className="card-image">
                   <img
-                    src={song.cover}
+                    src={assetUrl(song.cover)}
                     alt={hideWorks ? `卡牌 ${song.id}` : song.work}
                     width="336"
                     height="480"

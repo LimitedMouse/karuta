@@ -11,7 +11,45 @@ const bundle = await build({
       "export class DurableObject { constructor(ctx, env) { this.ctx = ctx; this.env = env; } }" }));
   } }],
 });
-const { Room } = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString("base64")}`);
+const { default: worker } = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString("base64")}`);
+
+test("Toy origins can create rooms and load round audio; other origins are rejected", async () => {
+  const env = {
+    ALLOWED_ORIGINS: "https://www.bilibili.com",
+    ROOMS: { idFromName: code => code, get: () => ({
+      async init() { return true; }, async fetch() { return new Response("audio"); },
+    }) },
+  };
+  const base = "https://karuta.example";
+  const origin = "https://www.bilibili.com";
+  const created = await worker.fetch(new Request(`${base}/api/rooms`, {
+    method: "POST", headers: { Origin: origin },
+  }), env);
+  assert.equal(created.status, 200);
+  assert.match((await created.json()).code, /^\d{4}$/);
+  assert.equal(created.headers.get("Access-Control-Allow-Origin"), origin);
+  const audio = await worker.fetch(new Request(`${base}/api/rooms/1234/audio/${crypto.randomUUID()}`, {
+    headers: { Origin: origin },
+  }), env);
+  assert.equal(audio.headers.get("Access-Control-Allow-Origin"), origin);
+  const preflight = await worker.fetch(new Request(`${base}/api/rooms`, {
+    method: "OPTIONS", headers: { Origin: origin },
+  }), env);
+  assert.equal(preflight.status, 204);
+  for (const path of ["/api/rooms", "/api/rooms/1234"]) {
+    const rejected = await worker.fetch(new Request(`${base}${path}`, {
+      method: path === "/api/rooms" ? "POST" : "GET",
+      headers: { Origin: "https://untrusted.example", Upgrade: "websocket" },
+    }), env);
+    assert.equal(rejected.status, 403);
+  }
+  const socket = await worker.fetch(new Request(`${base}/api/rooms/1234`, {
+    headers: { Origin: origin, Upgrade: "websocket" },
+  }), env);
+  assert.equal(await socket.text(), "audio");
+});
+const coreBundle = await build({ entryPoints: ["worker/room.ts"], bundle: true, write: false, format: "esm", platform: "node" });
+const { RoomCore: Room } = await import(`data:text/javascript;base64,${Buffer.from(coreBundle.outputFiles[0].text).toString("base64")}`);
 async function fixture(count = 4, saved) {
   const sockets = [];
   let ready;
@@ -22,7 +60,7 @@ async function fixture(count = 4, saved) {
   };
   const room = new Room(ctx, {});
   await ready;
-  room.state.code = "ABCDEF12";
+  room.state.code = "1234";
   if (!saved) room.state.players = Array.from({ length: count }, (_, i) => ({
     id: `p${i}`, name: `Player ${i}`, role: "player", online: true, score: 0,
     ready: false, locked: false, skipped: false, leaveAt: 0,
@@ -44,6 +82,31 @@ async function fixture(count = 4, saved) {
   };
   return { room, send, start };
 }
+
+test("15/30-second rounds support random starts and reject the removed 60-second setting", async () => {
+  const { room, send, start } = await fixture(2);
+  await send(0, { type: "settings", duration: 15, randomStart: true });
+  assert.equal(room.state.duration, 15);
+  await send(0, { type: "settings", duration: 60 });
+  assert.equal(room.state.duration, 15);
+  await start();
+  assert.equal(room.state.deadline - room.state.startsAt, 15000);
+  assert.ok(room.state.audioOffset >= 0 && room.state.audioOffset <= 10);
+  await send(0, { type: "reset" });
+  await send(0, { type: "settings", duration: 30 });
+  await start();
+  assert.equal(room.state.deadline - room.state.startsAt, 30000);
+  assert.ok(room.state.audioOffset + room.state.duration <= 40);
+});
+
+test("saved 60-second rooms restore at 30 seconds and cap an active round deadline", async () => {
+  const f = await fixture(0);
+  const startsAt = Date.now();
+  const { room } = await fixture(0, { state: { ...f.room.state, phase: "playing", duration: 60,
+    startsAt, deadline: startsAt + 60000 }, target: 0, queue: [] });
+  assert.equal(room.state.duration, 30);
+  assert.equal(room.state.deadline, startsAt + 30000);
+});
 
 test("empty teams, player-created teams, permissions, capacity, and repeatable balanced shuffle", async () => {
   const { room, send } = await fixture(8);

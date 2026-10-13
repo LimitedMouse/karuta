@@ -1,6 +1,8 @@
 export type Phase = "lobby" | "starting" | "countdown" | "playing" | "reveal" | "finished";
 export type Role = "player" | "spectator";
 export type Mode = "solo" | "teams";
+export interface RoomPacket { version: number; now: number; me: string; state?: RoomState; error?: string; heartbeatIn?: number }
+export const POLLING_HEARTBEAT_MS = 30000;
 export interface Team {
   id: string;
   name: string;
@@ -31,6 +33,7 @@ export interface Player {
   teamId?: string;
 }
 export interface RoomState {
+  matchId?: string;
   code: string;
   host: string;
   players: Player[];
@@ -38,7 +41,7 @@ export interface RoomState {
   teams: Team[];
   teamResults: TeamResult[];
   phase: Phase;
-  duration: 30 | 60;
+  duration: 15 | 30;
   randomStart: boolean;
   audioOffset: number;
   board: number[];
@@ -55,4 +58,10 @@ export interface RoomState {
 }
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 8;
+export const MAX_SPECTATORS = 16;
 export const MAX_TEAMS = 8;
+export const ROOM_CODE_PATTERN = /^\d{4}$/;
+export function randomRoomCode() {
+  const value = crypto.getRandomValues(new Uint32Array(1))[0];
+  return String(Math.floor(value / 0x100000000 * 10000)).padStart(4, "0");
+}

@@ -5,20 +5,31 @@
   "scripts": {
     "dev": "npm run build && wrangler dev --ip 127.0.0.1 --port 8787",
     "build": "tsc --noEmit && vite build",
+    "build:toy": "tsc --noEmit && vite build --mode toy && python scripts/prepare_toy_audio.py",
+    "build:cloudbase": "tsc --noEmit -p tsconfig.cloudbase.json && node scripts/build_cloudbase.mjs",
+    "dev:polling": "npm run build:cloudbase && tsc --noEmit && vite build --mode polling && node output/cloudbase/local.cjs",
     "preview": "wrangler dev --ip 127.0.0.1 --port 8787",
     "deploy": "npm run build && wrangler deploy",
     "assets": "python scripts/prepare_assets.py"
   },
   "dependencies": {
+    "@cloudbase/node-sdk": "3.18.3",
     "lucide-react": "^0.468.0",
     "pinyin-pro": "^3.29.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
+  "overrides": {
+    "@cloudbase/node-sdk": {
+      "axios": "0.34.0"
+    }
+  },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260915.1",
+    "@types/node": "^26.6.5",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
+    "esbuild": "^0.28.2",
     "typescript": "^5.8.3",
     "vite": "^6.3.5",
     "wrangler": "^4.0.0"
