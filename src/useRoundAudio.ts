@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import type { RoomState } from "./shared";
-import { apiUrl, assetUrl } from "./urls";
+import { roundAudioUrl, assetUrl } from "./urls";
 
 export function useRoundAudio(room: RoomState | null, connected: boolean, tpzIntro: boolean | undefined,
   muted: boolean, volume: number, offset: RefObject<number>) {
@@ -29,7 +29,7 @@ export function useRoundAudio(room: RoomState | null, connected: boolean, tpzInt
       } else if (!room.audio) {
         setAudioStatus("error");
       } else {
-        const url = apiUrl(room.audio);
+        const url = roundAudioUrl(room.audio);
         const startsAt = room.startsAt;
         const duration = room.duration;
         const audioOffset = room.audioOffset;

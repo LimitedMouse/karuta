@@ -37,3 +37,5 @@
 Toy ID：`43517246433280`，slug：`karuta-practice`，仅链接可见。2026-10-13 已提交审核（`auditing`）。正式地址：`https://www.bilibili.com/toy/karuta-practice/index.html`；审核预览：`https://www.bilibili.com/toy/preview/preview_BALjMqTN/index.html`。新建提交需同时传入封面和图标，否则服务端返回 307009；本次沿用歌牌原有视觉资源。线上对战版 ID `43135631874048` 未更新。
 
 页面精简重复说明，曲目清单使用原生对话框，支持 Esc 关闭和焦点管理；答案区与选项标题固定高度。Chrome 验证桌面揭晓前后高度均为 861 px，手机选卡揭晓前后均为 1271 px；曲目清单开关不改变页面高度，390 px 手机视口无横向溢出。Toy 预览音频返回 206 并正常播放，未请求云函数；Toy 自检无警告。
+
+模拟比赛音频修复：原先把静态 `/audio/...` 交给 API URL 解析，在 localhost 根目录正常，但 Toy 子目录请求站点根路径并返回 404。静态片段现改用资源相对路径，线上 `/api/rooms/.../audio/...` 仍使用后端地址。新增两项回归测试，共 39 项通过。Toy Chrome 验证模拟比赛 30 秒随机起点的音频从预览子目录返回 200。
