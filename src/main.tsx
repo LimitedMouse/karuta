@@ -348,7 +348,7 @@ function App() {
             曲库 <span>{songs.length}</span>
           </button>
         </nav>
-        <span className="demo">{practice ? "本地练习 · 离线" : "DEMO 01"}</span>
+        {!practice && <span className="demo">DEMO 01</span>}
       </header>
       {tab === "study" ? <main><React.Suspense fallback={<p>正在打开训练区…</p>}><StudyCenter /></React.Suspense></main>
       : <main className={tab === "play" && !idle ? "in-match" : ""}>

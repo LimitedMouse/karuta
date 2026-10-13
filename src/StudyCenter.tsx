@@ -12,9 +12,9 @@ type Session = { mode: Mode; queue: number[]; initial: number; completed: number
   attempts: Record<number, number>; missed: number[]; serial: number; seconds: number; random: boolean };
 const byId = new Map(songs.map(song => [song.id, song]));
 const modes = [
-  { id: "cards", icon: BookOpen, title: "记忆卡", subtitle: "先回忆，再揭晓", detail: "不看卡面，回忆曲名和作品。按熟悉程度安排下一次复习。" },
-  { id: "choice", icon: Headphones, title: "听歌选卡", subtitle: "把声音和卡面连起来", detail: "听一段音乐，从四张作品卡里选答案。选错的曲目会再来一次。" },
-  { id: "short", icon: Zap, title: "短音频挑战", subtitle: "练出第一耳的反应", detail: "只播放 3、5 或 10 秒，再从四张卡里辨认作品。可以从随机位置开始。" },
+  { id: "cards", icon: BookOpen, title: "记忆卡", subtitle: "先回忆，再揭晓" },
+  { id: "choice", icon: Headphones, title: "听歌选卡", subtitle: "听音选作品" },
+  { id: "short", icon: Zap, title: "短音频挑战", subtitle: "3 / 5 / 10 秒辨曲" },
 ] as const;
 const filters: { value: StudyFilter; label: string }[] = [
   { value: "smart", label: "今日学习 · 到期优先" }, { value: "new", label: "只学新曲" },
@@ -40,6 +40,10 @@ export default function StudyCenter() {
   const [now, setNow] = useState(Date.now());
   const graded = useRef(false);
   const selected = useRef(false);
+  const libraryDialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (showList) libraryDialog.current?.showModal();
+  }, [showList]);
   const song = session?.queue.length ? byId.get(session.queue[0]) : undefined;
   const currentSerial = session?.serial;
   const choices = useMemo(() => song ? makeChoices(song, songs) : [], [currentSerial]);
@@ -132,13 +136,12 @@ export default function StudyCenter() {
   return <div className="study-center">
     {notice && <div className="study-notice" role="status">{notice}</div>}
     {!session ? <>
-      <div className="study-heading"><div><span className="study-kicker">每天一点，听到就认得</span><h1>曲目记忆训练</h1>
-        <p>先建立印象，再反复回忆，最后缩短到第一耳。每次 20 首就够。</p></div><BookOpen size={38} /></div>
+      <div className="study-heading"><h1>记忆训练</h1><BookOpen size={38} /></div>
       <div className="study-stats" aria-label="学习进度">
         <div><strong>{learned}<small> / {songs.length}</small></strong><span>已学习</span></div>
         <div><strong>{due}</strong><span>到期复习</span></div>
         <div><strong>{weak}</strong><span>还需巩固</span></div>
-        <div><strong>{familiar}</strong><span>连续记住三次</span></div>
+        <div><strong>{familiar}</strong><span>已熟悉</span></div>
       </div>
       <div className="study-settings">
         <label>本次曲目<select aria-label="训练曲目范围" value={filter} onChange={e => { setFilter(e.target.value as StudyFilter); setNotice(""); }}>
@@ -149,28 +152,26 @@ export default function StudyCenter() {
           {[3, 5, 10].map(n => <option key={n} value={n}>{n} 秒</option>)}</select></label>
         <label className="study-check"><input type="checkbox" checked={random} onChange={e => setRandom(e.target.checked)} />随机起点 0–10 秒</label>
       </div>
-      <p className="study-pool">当前范围可练 <b>{available}</b> 首 · 忘记或模糊的曲目会隔几张再出现，每首每组最多练三次。</p>
+      <p className="study-pool">可练 <b>{available}</b> 首</p>
       <div className="study-modes">{modes.map(item => <button className="study-mode" key={item.id} onClick={() => begin(item.id)}>
-        <item.icon size={24} /><span className="study-mode-sub">{item.subtitle}</span><h2>{item.title}</h2><p>{item.detail}</p><span className="study-mode-link">开始这一组 →</span>
+        <item.icon size={24} /><h2>{item.title}</h2><p>{item.subtitle}</p><span className="study-mode-link">开始 →</span>
       </button>)}</div>
       <section className="study-library"><div className="study-library-heading"><h2>曲目清单与收藏</h2>
         <button className="secondary" onClick={() => setShowList(!showList)}>{showList ? "收起清单" : "展开清单"}</button></div>
-        {showList && <><input className="study-search" aria-label="搜索训练曲目" placeholder="搜索曲名、作品或别名" value={search} onChange={e => setSearch(e.target.value)} />
+        {showList && <dialog ref={libraryDialog} className="study-library-slot" aria-label="曲目清单" onCancel={() => setShowList(false)}><div className="study-library-heading"><h2>曲目清单</h2><button className="secondary" onClick={() => setShowList(false)}>关闭</button></div><input className="study-search" aria-label="搜索训练曲目" placeholder="搜索曲名、作品或别名" value={search} onChange={e => setSearch(e.target.value)} />
           <div className="study-song-list">{list.map(entry => <div className="study-song-row" key={entry.id}>
             <img src={assetUrl(entry.cover)} alt="" loading="lazy" width="36" height="52" />
             <div><strong>{entry.title}</strong><span>{entry.work}</span></div>
             <small>{!progress[entry.id]?.reviews ? "未学习" : progress[entry.id].due <= now ? "待复习" : progress[entry.id].level >= 3 ? "已熟悉" : "巩固中"}</small>
             <button className={"study-star " + (progress[entry.id]?.starred ? "is-starred" : "")} aria-label={`收藏 ${entry.title}`} aria-pressed={!!progress[entry.id]?.starred}
               onClick={() => toggleStar(entry.id)}><Star size={18} /></button>
-          </div>)}</div>{!list.length && <p>没有符合条件的曲目。</p>}</>}
+          </div>)}</div>{!list.length && <p>没有符合条件的曲目。</p>}</dialog>}
       </section>
-      <p className="study-local-note">进度保存在当前浏览器。记住后按 1、3、7、14、30 天复习；“模糊”约 10 分钟后，“忘了”约 1 分钟后再练。学习进度与模拟比赛成绩分开。</p>
     </> : song ? <>
       <div className="study-session-bar"><button className="secondary" onClick={() => setSession(null)}><ChevronLeft size={16} />结束本组</button>
         <span>{mode?.title}</span><span>已练 {session.completed} 次 · 剩余 {session.queue.length} 张</span></div>
-      <div className="study-question"><span className="study-kicker">{session.mode === "cards" ? "主动回忆" : "听歌辨认"}</span>
-        <h1>{session.mode === "cards" ? "这首歌叫什么，出自哪部作品？" : "这段音乐对应哪张作品卡？"}</h1>
-        <p>{session.mode === "cards" ? "先在心里说出答案。想不起来也没关系，揭晓后再记一次。" : "先听，再选。无需抢答，可以重听。"}</p>
+      <div className="study-question">
+        <h1>{session.mode === "cards" ? "回忆曲名与作品" : "选择对应的作品"}</h1>
         <StudyAudio key={session.serial} path={song.audio!} seconds={session.seconds} offset={offset} autoPlay onPlayed={() => setPlayed(true)} />
       </div>
       {session.mode !== "cards" && <div className="study-choices">{choices.map((id, index) => {
@@ -180,22 +181,21 @@ export default function StudyCenter() {
           <img src={assetUrl(entry.cover)} alt="" width="168" height="240" /><span><small>{index + 1}</small>{entry.work}</span>
           {revealed && id === song.id && <Check size={20} className="study-choice-check" />}</button>;
       })}</div>}
-      {!revealed ? <div className="study-reveal">
-        {session.mode === "cards" && <button className="primary" disabled={!played} onClick={() => setRevealed(true)}>揭晓答案 <small>空格 / Enter</small></button>}
-        <span>{!played ? "播放片段后即可作答" : session.mode === "cards" ? "先想一想，再翻面" : "按 1–4 选择，或点击卡牌"}</span>
+      <div className="study-feedback">{!revealed ? <div className="study-reveal">
+        {session.mode === "cards" && <button className="primary" disabled={!played} onClick={() => setRevealed(true)}>揭晓答案</button>}
       </div> : <section className="study-answer" aria-label="训练答案" aria-live="polite">
         <img src={assetUrl(song.cover)} alt={song.work} width="112" height="160" />
         <div className="study-answer-text"><span className="study-kicker">{picked === null ? "揭晓答案" : wrong ? "再记一次" : "选对了"}</span>
           <h2>{song.title}</h2><p>{song.work} · {song.kind}</p>{song.aliases.length > 0 && <p className="study-aliases">也叫：{song.aliases.join(" / ")}</p>}
           <button className={"study-star " + (progress[song.id]?.starred ? "is-starred" : "")} onClick={() => toggleStar(song.id)}
             aria-label="收藏当前曲目" aria-pressed={!!progress[song.id]?.starred}><Star size={16} />{progress[song.id]?.starred ? "已收藏" : "加入收藏"}</button>
-          <div className="study-ratings">{wrong ? <button className="study-rating again" onClick={() => rate("again")}><b>继续，再练一次</b><small>1 · 隔几张重听</small></button> : <>
-            <button className="study-rating again" onClick={() => rate("again")}><b>忘了</b><small>1 · 隔几张再来</small></button>
-            <button className="study-rating hard" onClick={() => rate("hard")}><b>模糊</b><small>2 · 还需巩固</small></button>
-            <button className="study-rating good" onClick={() => rate("good")}><b>记住了</b><small>3 · 延后复习</small></button>
+          <div className="study-ratings">{wrong ? <button className="study-rating again" onClick={() => rate("again")}><b>继续</b></button> : <>
+            <button className="study-rating again" onClick={() => rate("again")}><b>忘了</b></button>
+            <button className="study-rating hard" onClick={() => rate("hard")}><b>模糊</b></button>
+            <button className="study-rating good" onClick={() => rate("good")}><b>记住了</b></button>
           </>}</div>
         </div>
-      </section>}
+      </section>}</div>
     </> : <section className="study-summary">
       <Check size={40} /><h1>这一组练完了</h1><p>{session.initial} 首曲目，共回忆 {session.completed} 次。</p>
       <div className="study-summary-score"><strong>{session.remembered}<small> / {session.completed}</small></strong><span>标记为“记住了”的次数</span></div>

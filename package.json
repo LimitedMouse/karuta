@@ -6,6 +6,7 @@
     "dev": "npm run build && wrangler dev --ip 127.0.0.1 --port 8787",
     "build": "tsc --noEmit && vite build",
     "build:practice": "tsc --noEmit && vite build --mode practice",
+    "build:practice:toy": "tsc --noEmit && vite build --mode practice-toy && python scripts/prepare_practice_toy.py",
     "practice": "npm run build:practice && node scripts/serve_practice.mjs",
     "build:toy": "tsc --noEmit && vite build --mode toy && python scripts/prepare_toy_audio.py",
     "build:cloudbase": "tsc --noEmit -p tsconfig.cloudbase.json && node scripts/build_cloudbase.mjs",

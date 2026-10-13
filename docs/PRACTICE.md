@@ -24,8 +24,16 @@
 
 开发命令：`npm run practice`。只构建：`npm run build:practice`（产物 `dist-practice/`）。只启动已有产物：`node scripts/serve_practice.mjs`。端口被占用时先关闭旧窗口，或设置 `KARUTA_PRACTICE_PORT`。
 
-本功能位于独立 worktree / 分支 `practice/local-training`，不发布到 Toy，不改变主目录或线上环境。普通构建仍使用多人规则。
+本功能位于独立 worktree / 分支 `practice/local-training`。普通构建仍使用多人规则；练习版以独立 Toy 发布，不覆盖线上对战版。
 
 验证记录：34 项测试通过，练习与普通构建通过；独立 Chrome 单人进入、15 秒随机起点开局、实际音频解码约 40 秒并进入“正在播放”。浏览器资源请求全部来自 localhost，没有云端请求。CMD 启动流程也已执行验证。
 
 记忆训练更新验证：共 37 项测试通过，涵盖递增复习间隔、忘记重置、到期优先、收藏与薄弱筛选、选项去重、有限重练及损坏/旧曲库存档处理。独立 Chrome 验证记忆卡评分保存、刷新恢复、四选一错误揭晓以及 3 秒挑战自动停止（实际约 3.02 秒），资源请求均来自本机，控制台无错误。
+
+## 独立 Toy
+
+构建命令：`npm run build:practice:toy`，上传目录 `dist-practice-toy/`。需要 Python 的 `imageio-ffmpeg` 和 `mutagen`。Toy 包保留全部 169 首的完整 40 秒片段，以 48 kbps 双声道编码控制包体；本地音频源仍为 64 kbps。所有判题、计时和学习记录在浏览器完成，不调用 CloudBase。
+
+Toy ID：`43517246433280`，slug：`karuta-practice`，仅链接可见。2026-10-13 已提交审核（`auditing`）。正式地址：`https://www.bilibili.com/toy/karuta-practice/index.html`；审核预览：`https://www.bilibili.com/toy/preview/preview_BALjMqTN/index.html`。新建提交需同时传入封面和图标，否则服务端返回 307009；本次沿用歌牌原有视觉资源。线上对战版 ID `43135631874048` 未更新。
+
+页面精简重复说明，曲目清单使用原生对话框，支持 Esc 关闭和焦点管理；答案区与选项标题固定高度。Chrome 验证桌面揭晓前后高度均为 861 px，手机选卡揭晓前后均为 1271 px；曲目清单开关不改变页面高度，390 px 手机视口无横向溢出。Toy 预览音频返回 206 并正常播放，未请求云函数；Toy 自检无警告。
