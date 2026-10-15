@@ -182,8 +182,9 @@ export default function StudyCenter() {
         return <button key={id} className={"study-choice " + (revealed && id === song.id ? "is-correct " : "") + (revealed && id === picked && wrong ? "is-wrong" : "")}
           disabled={revealed || !played} onClick={() => choose(id)} aria-label={`选项 ${index + 1} ${entry.work}`}>
           <img src={assetUrl(entry.cover)} alt="" width="168" height="240" />
-          <span className="study-choice-label"><span><small>{index + 1}</small> {entry.work}</span>
-            {revealed && id === song.id && <strong>{song.title}</strong>}</span>
+          <span className="study-choice-label">{revealed && id === song.id
+            ? <><strong>{song.title}</strong><span>{entry.work}</span></>
+            : <span><small>{index + 1}</small> {entry.work}</span>}</span>
           {revealed && (id === song.id || (id === picked && wrong)) && <b className={"study-choice-status" + (id !== song.id ? " is-wrong" : "")}>
             {id === song.id ? (wrong ? "正确答案" : "答对了") : "答错了"}</b>}</button>;
       })}</div>}
