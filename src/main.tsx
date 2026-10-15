@@ -17,19 +17,22 @@ import {
 import songs from "./songs.json";
 import { MAX_PLAYERS, MIN_PLAYERS, ROOM_CODE_PATTERN, type RoomState, type Role } from "./shared";
 import "./style.css";
+import "./layout.css";
 import { TeamRoster } from "./TeamRoster";
 import { apiUrl, assetUrl, roomUrl } from "./urls";
 import { connectRoom, type RoomConnection } from "./connection";
 import { useRoundAudio } from "./useRoundAudio";
+import { useBoardViewport } from "./useBoardViewport";
 import { playerToken, readPreference, writePreference } from "./identity";
 
 const token = playerToken();
-const practice = (import.meta as ImportMeta & { env: { MODE: string } }).env.MODE === "practice";
+const standalone = (import.meta as ImportMeta & { env: { MODE: string } }).env.MODE === "practice";
 const StudyCenter = React.lazy(() => import("./StudyCenter"));
 const byId = new Map(songs.map((s) => [s.id, s]));
 type Entry = { create: boolean; code: string; role: Role };
 
 function App() {
+  const [practice, setPractice] = useState(standalone);
   const [room, setRoom] = useState<RoomState | null>(null);
   const [name, setName] = useState(
     readPreference("karuta-name") || "玩家",
@@ -37,7 +40,10 @@ function App() {
   const [code, setCode] = useState(
     new URLSearchParams(location.search).get("room") || "",
   );
-  const [tab, setTab] = useState<"play" | "library" | "study">(practice ? "study" : "play");
+  const [tab, setTab] = useState<"play" | "library" | "study">(standalone ? "study" : "play");
+  const [membersOpen, setMembersOpen] = useState(false);
+  const membersDialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => { if (membersOpen) membersDialog.current?.showModal(); }, [membersOpen]);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -63,10 +69,12 @@ function App() {
   const actionSent = useRef(false);
   const player = room?.players.find((p) => p.id === me);
   const { audioStatus, unlock, retryAudio } = useRoundAudio(room, connected, player?.tpzIntro, muted, volume, offset);
+  useEffect(() => { socket.current?.setAudioLoading?.(audioStatus === "loading"); }, [audioStatus, connected]);
   const participants = room?.players.filter((p) => p.role === "player") ?? [];
   const spectators = room?.players.filter((p) => p.role === "spectator") ?? [];
   const host = room?.host === me;
   const idle = !room || room.phase === "lobby" || room.phase === "finished";
+  const boardRef = useBoardViewport(tab === "play" && !idle, `${room?.phase}:${room?.total}:${room?.showWorks}`);
   const editable = idle || room?.phase === "starting";
   const hideWorks = tab === "play" && !!room && !room.showWorks;
   const canGuess = connected && player?.role === "player" && !player.locked &&
@@ -174,7 +182,7 @@ function App() {
       setError("");
       setStatus(practice ? "本地练习" : "已连接");
       setCode(value);
-      history.replaceState(null, "", `?room=${value}`);
+      if (!practice) history.replaceState(null, "", `?room=${value}`);
       if (ws.transport !== "polling" && ws.transport !== "local") {
         ping();
         document.addEventListener("visibilitychange", resume);
@@ -215,11 +223,14 @@ function App() {
       setBusy(false);
       setConnected(false);
       setStatus("已断开");
-      if ((opened || reconnecting) && event.code !== 4001 && event.code !== 4002 && retries.current < 6) {
+      if ((opened || reconnecting) && ![4001, 4002, 4003].includes(event.code) && retries.current < 6) {
         retries.current++;
         setStatus("重新连接中");
         setBusy(true);
         retry.current = setTimeout(() => joinRef.current(value), Math.min(1000 * 2 ** (retries.current - 1), 5000));
+      } else if (event.code === 4003) {
+        setRoom(null);
+        setError("你已被房主移出房间");
       } else if (event.code === 4001) {
         setError("已在其他页面连接，请退出后重新加入");
       } else {
@@ -332,13 +343,16 @@ function App() {
           <span>KARUTA</span>
         </a>
         <nav>
-          {practice && <button className={tab === "study" ? "active" : ""} disabled={!!room}
-            onClick={() => setTab("study")}>记忆训练</button>}
+          {!standalone && <button className={tab === "play" && !practice ? "active" : ""} disabled={(!!room && practice) || busy}
+            onClick={() => { setPractice(false); setTab("play"); setError(""); }}>联机</button>}
+          <button className={tab === "study" ? "active" : ""} disabled={!!room || busy}
+            onClick={() => setTab("study")}>记忆</button>
           <button
-            className={tab === "play" ? "active" : ""}
-            onClick={() => setTab("play")}
+            className={tab === "play" && practice ? "active" : ""}
+            disabled={busy || (!!room && !practice)}
+            onClick={() => { setPractice(true); setTab("play"); setError(""); }}
           >
-            {practice ? "模拟比赛" : "对局"}
+            单人
           </button>
           <button
             className={tab === "library" ? "active" : ""}
@@ -348,10 +362,9 @@ function App() {
             曲库 <span>{songs.length}</span>
           </button>
         </nav>
-        {!practice && <span className="demo">DEMO 01</span>}
       </header>
-      {tab === "study" ? <main><React.Suspense fallback={<p>正在打开训练区…</p>}><StudyCenter /></React.Suspense></main>
-      : <main className={tab === "play" && !idle ? "in-match" : ""}>
+      {tab === "study" ? <main className="study-main"><React.Suspense fallback={<p>正在打开训练区…</p>}><StudyCenter /></React.Suspense></main>
+      : <main className={tab === "play" ? "play-main " + (!idle ? "in-match" : "") : ""}>
         {(tab === "library" || room) && (
           <div className="page-heading">
             <h1>{tab === "library" ? "曲库" : practice ? "练习室" : "对局室"}</h1>
@@ -435,13 +448,7 @@ function App() {
                     disabled={!editable || !connected}
                     onClick={() => send({ type: "role", role: "spectator" })}>观战</button>
                 </div>
-                <span className="member-count">参赛 {participants.length} / {MAX_PLAYERS}</span>
-                <details className="spectators">
-                  <summary><Eye size={14} /> 观战 {spectators.length}</summary>
-                  <div>{spectators.length ? spectators.map(p => (
-                    <span key={p.id}>{p.name}{p.id === me ? "（你）" : ""}{!p.online ? ` · 离线 ${Math.max(0, Math.ceil((p.leaveAt - now) / 1000))}s` : ""}</span>
-                  )) : <span>暂无观众</span>}</div>
-                </details>
+                <button className="secondary" onClick={() => setMembersOpen(true)}>成员 {participants.length} + {spectators.length}</button>
               </div>}
               <span
                 className={
@@ -464,6 +471,7 @@ function App() {
               <span>{room.mode === "teams" ? "团队积分" : "个人积分"}</span>
             </div>}
             <section className="match-bar">
+              <details className="roster-panel" open={idle}><summary>{room.mode === "teams" ? "队伍" : "参赛者"} · {participants.length} 人</summary>
               {room.mode === "teams" ? <TeamRoster room={room} me={me} now={now} editable={editable} connected={connected} send={send} /> : <div className="players">
                 {Array.from({ length: practice ? 1 : MAX_PLAYERS }, (_, index) => {
                   const p = participants[index];
@@ -501,9 +509,10 @@ function App() {
                   );
                 })}
               </div>}
+              </details>
             </section>
-            <section className={"room-controls" + (!editable ? " compact-controls" : "")} aria-label="本局规则">
-              {!editable && <div className="active-rules"><span>{room.duration}s</span><span>{room.total} 张</span><span>{room.randomStart ? "随机起点" : "从头播放"}</span><span>{room.showWorks ? "显示作品名" : "隐藏作品名"}</span></div>}
+            <section className={"room-controls" + (!idle ? " compact-controls" : "")} aria-label="本局规则">
+              {!idle && <div className="active-rules"><span>{room.duration}s</span><span>{room.total} 张</span><span>{room.randomStart ? "随机起点" : "从头播放"}</span><span>{room.showWorks ? "显示作品名" : "隐藏作品名"}</span></div>}
               <div className="settings">
                 <div className="rule-field">
                 <span className="rule-label">播放时长</span>
@@ -706,6 +715,7 @@ function App() {
           </section>
         )}
         <section
+          ref={boardRef}
           className={"board " + (displayed.length === 12 ? "compact" : "")}
           aria-label="卡牌列表"
         >
@@ -770,6 +780,13 @@ function App() {
           <span>{songs.length} 首曲目 · {practice ? "单人本地练习" : `${MIN_PLAYERS}–${MAX_PLAYERS} 位玩家`}</span>
         </footer>
       </main>}
+      {membersOpen && room && <dialog ref={membersDialog} className="members-dialog" aria-label="房间成员" onCancel={() => setMembersOpen(false)}>
+        <div className="dialog-heading"><h2>房间成员</h2><button className="icon" aria-label="关闭成员" onClick={() => setMembersOpen(false)}><X size={18} /></button></div>
+        {room.players.map(p => <div className="member-row" key={p.id}><span><strong>{p.name}</strong><small>{p.id === room.host ? "房主 · " : ""}{p.role === "player" ? "参赛" : "观战"}{!p.online ? " · 离线" : ""}</small></span>
+          <b>{p.score}</b>{host && p.id !== me && <button className="secondary" disabled={!connected} onClick={() => {
+            if (confirm(`将 ${p.name} 移出房间？`)) send({ type: "kick", playerId: p.id });
+          }}>移出</button>}</div>)}
+      </dialog>}
       <dialog ref={nicknameDialog} className="nickname-dialog" aria-labelledby="nickname-title" onCancel={() => setPendingEntry(null)}>
         <form onSubmit={e => {
           e.preventDefault();

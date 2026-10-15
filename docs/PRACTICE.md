@@ -1,4 +1,8 @@
-# 本地练习
+# 浏览器练习
+
+主站现已合并记忆训练和单人模拟比赛，分别从“记忆”“单人”进入。练习只读取 Toy 静态资源，在浏览器完成计时、判题和复习安排，不调用 CloudBase；“联机”入口才连接云端。下述 CMD 启动方式保留。
+
+## 本地启动
 
 双击项目根目录的 `start-practice.cmd`。首次需要 Node.js，缺少依赖时会运行 `npm ci`；随后构建并启动 `http://127.0.0.1:8790/`，自动打开独立 Chrome。保留命令窗口，按 Ctrl+C 停止。已有依赖时无需联网，也不需要腾讯云登录或 Python。
 
@@ -24,13 +28,13 @@
 
 开发命令：`npm run practice`。只构建：`npm run build:practice`（产物 `dist-practice/`）。只启动已有产物：`node scripts/serve_practice.mjs`。端口被占用时先关闭旧窗口，或设置 `KARUTA_PRACTICE_PORT`。
 
-本功能位于独立 worktree / 分支 `practice/local-training`。普通构建仍使用多人规则；练习版以独立 Toy 发布，不覆盖线上对战版。
+主站通过运行时选择本地或联机连接，共用对局核心和界面。本地 CMD 构建默认使用本地练习；原 `practice/local-training` worktree 保留，独立 Toy 不再更新，统一使用主站。
 
 验证记录：34 项测试通过，练习与普通构建通过；独立 Chrome 单人进入、15 秒随机起点开局、实际音频解码约 40 秒并进入“正在播放”。浏览器资源请求全部来自 localhost，没有云端请求。CMD 启动流程也已执行验证。
 
 记忆训练更新验证：共 37 项测试通过，涵盖递增复习间隔、忘记重置、到期优先、收藏与薄弱筛选、选项去重、有限重练及损坏/旧曲库存档处理。独立 Chrome 验证记忆卡评分保存、刷新恢复、四选一错误揭晓以及 3 秒挑战自动停止（实际约 3.02 秒），资源请求均来自本机，控制台无错误。
 
-## 独立 Toy
+## 独立 Toy（历史记录，不再维护）
 
 构建命令：`npm run build:practice:toy`，上传目录 `dist-practice-toy/`。需要 Python 的 `imageio-ffmpeg` 和 `mutagen`。Toy 包保留全部 169 首的完整 40 秒片段，以 48 kbps 双声道编码控制包体；本地音频源仍为 64 kbps。所有判题、计时和学习记录在浏览器完成，不调用 CloudBase。
 

@@ -11,6 +11,8 @@
 - **个人与团队模式**：自由创建、加入和重命名队伍，房主可调整分组、均衡随机分队。
 - **同步播放**：服务端管理倒计时和回合进度，支持 15 / 30 秒限时及随机起点玩法。
 - **干扰曲**：每 6 张牌加入 1 首不在牌面上的歌曲，考验判断力。
+- **浏览器练习**：记忆卡、听歌选卡、短音频挑战和单人模拟比赛，不调用云函数。
+- **房主管理**：可观战并调整设置、管理队伍和移出成员。
 - **移动端适配**：固定卡牌位置，可选择显示作品名；提供曲库试听与赛后排名。
 
 ## 快速开始
@@ -85,7 +87,7 @@ npm run deploy
 
 ## 尝试 Toy 前端托管
 
-腾讯云 CloudBase 轮询后端试验见 [CloudBase 部署与本地测试](docs/CLOUDBASE.md)。运行 `npm run dev:polling` 可在本地体验；真实部署需要先创建自己的免费环境。
+腾讯云 CloudBase 轮询后端试验见 [CloudBase 部署与本地测试](docs/CLOUDBASE.md)。运行 `npm run dev:polling` 可在本地体验；真实部署需要创建自己的 CloudBase 环境。
 
 Toy 托管前端、封面及曲库试听音频，对局音频通过后端临时地址获取。当前 CloudBase 配置使用 HTTP 轮询；以下步骤适用于保留的 Cloudflare WebSocket 方案。
 
@@ -100,7 +102,7 @@ Toy 托管前端、封面及曲库试听音频，对局音频通过后端临时�
 
 ## 更新曲库与素材
 
-本地单人练习：双击根目录的 `start-practice.cmd`，详见 [本地练习说明](docs/PRACTICE.md)。该功能位于独立 `practice/local-training` 分支，使用本地 169 首曲库，支持 15 / 30 秒回合及随机起点，不调用云端。
+本地单人练习：双击根目录的 `start-practice.cmd`，详见 [本地练习说明](docs/PRACTICE.md)。主站的“记忆”和“单人”入口也使用同一套浏览器练习模块，不创建云房间、不轮询 CloudBase；学习进度保存在当前浏览器。独立练习 worktree 保留作历史版本，后续统一维护主站。
 
 当前使用新版 169 首曲库；`src/songs.json`、`index.xlsx`、`public/covers/` 和 `public/audio/` 来自同一份迁入包。旧版曲目 ID 的含义不能沿用。原始图片目录 `img/` 和原始音乐目录 `music/` 不纳入版本管理。
 
@@ -113,7 +115,7 @@ npm run assets
 
 迁入包已包含处理好的音频和封面，不需要再次处理。完整来源对应表及核对说明保存在本地 `output/library-import-169/`；旧资源备份在 `output/library-before-169-*/`，不进入部署包。更换曲库时必须同步构建并发布 CloudBase 后端和 Toy 前端。
 
-Toy 上传有包体大小限制：`build:toy` 构建后自动使用 FFmpeg 将包内曲库试听截取为开头 15 秒（直接复制原编码，不降低音质），169 首与封面合计约 26 MiB。`public/audio/` 和 CloudBase 包使用 40 秒片段，覆盖最长 30 秒回合加最多 10 秒随机起点；TPZ 彩蛋保持独立。该步骤需要 `python -m pip install imageio-ffmpeg mutagen`。
+Toy 上传有包体大小限制：`build:toy` 构建后自动使用 FFmpeg 将包内全部 169 首曲目转为完整 40 秒、48 kbps 立体声片段，供曲库试听和浏览器练习使用，包体约 47 MB。`public/audio/` 和 CloudBase 包使用 40 秒片段，覆盖最长 30 秒回合加最多 10 秒随机起点；TPZ 彩蛋保持独立。该步骤需要 `python -m pip install imageio-ffmpeg mutagen`。
 
 如需从新的完整音频重新生成片段，可使用下面的工具；它按当前曲名匹配，不再使用旧版 ID 别名。先用 `--check-only` 核对对应关系，遇到重名或无法匹配时会报错：
 

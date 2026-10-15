@@ -1,5 +1,6 @@
 import { handle } from "./http";
 import { cloudStore } from "./store";
+import { audioLoader } from "./audio";
 
 interface HttpEvent {
   httpMethod: string;
@@ -10,6 +11,7 @@ interface HttpEvent {
   queryStringParameters?: Record<string, string>;
 }
 let store: ReturnType<typeof cloudStore>;
+const loadAudio = audioLoader(__dirname);
 export async function main(event: HttpEvent) {
   if (!event.httpMethod || !event.path) return { statusCode: 400, body: "Use HTTP access service" };
   store ??= cloudStore();
@@ -21,6 +23,7 @@ export async function main(event: HttpEvent) {
   const response = await handle(request, store, {
     origins: process.env.ALLOWED_ORIGINS ?? "https://www.bilibili.com,https://www.bilibilitoy.com",
     audioBase: process.env.AUDIO_BASE_URL ?? "",
+    audioLoader: loadAudio,
   });
   const binary = response.headers.get("Content-Type") === "audio/mpeg";
   return { statusCode: response.status, headers: Object.fromEntries(response.headers),

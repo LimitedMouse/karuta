@@ -1,0 +1,65 @@
+/* Shared viewport layout for online matches and browser-only practice. */
+.header { height: 58px; padding: 0 24px; gap: 32px; }
+.header nav { gap: 24px; }
+.header nav button { white-space: nowrap; }
+main.play-main, main.study-main { max-width: 1440px; padding: 12px 24px; }
+.play-main .page-heading, .play-main footer { display: none; }
+.play-main:not(.in-match) .board-area { display: none; }
+.play-main .entry { margin: 0; padding: 24px 0; }
+.play-main .room-bar { padding: 6px 0; }
+.play-main .mode-bar { padding-top: 6px; }
+.play-main .match-bar { padding: 6px 0; gap: 0; }
+.roster-panel { position: relative; width: 100%; }
+.roster-panel > summary { cursor: pointer; color: #647177; font-size: 12px; padding: 6px 0; }
+.roster-panel > .players, .roster-panel > .team-roster { max-height: 32svh; overflow: auto; }
+.play-main .room-controls { margin-bottom: 8px; padding: 10px 0; gap: 16px; }
+.play-main.in-match .room-controls { padding: 4px 0; margin: 0; }
+.play-main.in-match .compact-controls .room-action > button { width: auto; padding: 0 8px; }
+.play-main.in-match .playback { height: 68px; min-height: 68px; padding: 8px 14px; }
+.play-main.in-match .track > span { display: none; }
+.play-main.in-match .track h2 { font-size: 17px; margin: 0; }
+.play-main.in-match .playback-icon { width: 36px; height: 36px; }
+.play-main.in-match .board-heading { margin: 8px 0; }
+.play-main.in-match .mode-bar { display: none; }
+.play-main.in-match .roster-panel[open] > :not(summary) { position: fixed; z-index: 12; top: 145px; left: 5vw; width: 90vw; max-height: 60svh; padding: 16px; background: white; border: 1px solid #d3dcdf; border-radius: 8px; box-shadow: 0 12px 60px #17222140; }
+.play-main.in-match .match-board .board { width: 100%; max-width: none; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 0 auto; }
+.play-main.in-match .match-board .card { width: 100%; max-width: none; }
+.play-main.in-match .match-board .card-image { height: calc(max(65px, (var(--available-board-height, 400px) - var(--board-gap-total)) / var(--board-rows)) - var(--caption-height)); aspect-ratio: auto; }
+.play-main.in-match .match-board .card img { height: 100%; width: 100%; object-fit: contain; }
+.play-main.in-match .match-board .card-caption { height: var(--caption-height); min-height: var(--caption-height); padding: 3px 2px 0; }
+.play-main.in-match .match-board .card-caption strong { font-size: 11px; }
+.members-dialog { width: min(520px, 92vw); max-height: 80svh; overflow: auto; border: 1px solid #d3dcdf; border-radius: 10px; padding: 20px; color: inherit; }
+.members-dialog::backdrop { background: #17222155; }
+.dialog-heading, .member-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.dialog-heading h2 { font-size: 18px; }
+.member-row { padding: 10px 0; border-bottom: 1px solid #e2e7e8; }
+.member-row > span { min-width: 0; flex: 1; }
+.member-row strong, .member-row small { display: block; overflow-wrap: anywhere; }
+.member-row small { font-size: 12px; color: #647177; margin-top: 4px; }
+.member-row .secondary { height: 32px; }
+@media (max-width: 600px) {
+  .header { gap: 12px; padding: 0 12px; height: 52px; }
+  .header .brand { gap: 4px; }
+  .header .brand svg { display: none; }
+  .header .brand strong { font-size: 18px; }
+  .header nav { gap: 16px; }
+  .header nav button { font-size: 12px; }
+  main.play-main, main.study-main { padding: 8px 12px; }
+  .play-main .room-members { order: initial; flex-basis: auto; padding: 0; gap: 6px; }
+  .play-main .member-count, .play-main .connection small { display: none; }
+  .play-main .room-bar { gap: 6px; }
+  .play-main .room-members .secondary { height: 28px; font-size: 11px; padding: 0 6px; }
+  .play-main .room-code { gap: 4px; }
+  .play-main .room-code > span { display: none; }
+  .play-main .connection { font-size: 10px; }
+  .play-main .room-controls .settings { gap: 10px; }
+  .play-main .room-action { padding-left: 10px; min-width: 86px; }
+  .play-main .room-action > button { min-width: 86px; }
+  .play-main.in-match .playback { height: 68px; }
+  .play-main.in-match .playback-end { gap: 4px; }
+  .play-main.in-match .timer { font-size: 24px; }
+  .play-main.in-match .audio-tools input { width: 40px; }
+  .play-main.in-match .match-board { --caption-height: 30px; }
+  .play-main.in-match .match-board.hide-works { --caption-height: 0px; }
+  .play-main.in-match .match-board .card-caption strong { font-size: 9px; }
+}

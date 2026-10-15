@@ -83,6 +83,29 @@ async function fixture(count = 4, saved) {
   return { room, send, start };
 }
 
+test("spectating hosts retain settings and team management; removal enforces host permissions", async () => {
+  const { room, send } = await fixture(3);
+  await send(0, { type: 'role', role: 'spectator' });
+  assert.equal(room.state.host, 'p0');
+  await send(0, { type: 'settings', duration: 15, mode: 'teams' });
+  assert.equal(room.state.duration, 15);
+  assert.equal(room.state.teams.length, 2);
+  await send(0, { type: 'team-create', empty: true });
+  assert.equal(room.state.teams.length, 3);
+  await send(0, { type: 'team-shuffle' });
+  assert.ok(room.participants().every(p => p.teamId));
+  await send(1, { type: 'kick', playerId: 'p2' });
+  assert.equal(room.state.players.length, 3);
+  await send(0, { type: 'kick', playerId: 'p0' });
+  assert.equal(room.state.players.length, 3);
+  await send(0, { type: 'kick', playerId: 'p2' });
+  assert.equal(room.state.players.length, 2);
+  assert.deepEqual(room.kicked, ['p2']);
+  assert.equal(room.state.host, 'p0');
+  await send(0, { type: 'leave' });
+  assert.equal(room.state.host, 'p1');
+});
+
 test("15/30-second rounds support random starts and reject the removed 60-second setting", async () => {
   const { room, send, start } = await fixture(2);
   await send(0, { type: "settings", duration: 15, randomStart: true });

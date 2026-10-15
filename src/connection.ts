@@ -4,6 +4,7 @@ import type { RoomState, RoomPacket } from "./shared";
 const pollingEnv = (import.meta as ImportMeta & { env: { VITE_POLL_INTERVAL_MS?: string } }).env;
 const configuredInterval = Number(pollingEnv.VITE_POLL_INTERVAL_MS || 1000);
 const activeInterval = Number.isFinite(configuredInterval) ? Math.max(500, configuredInterval) : 1000;
+class BusyError extends Error {}
 
 export interface RoomConnection {
   readonly transport?: "polling" | "local";
@@ -14,6 +15,7 @@ export interface RoomConnection {
   onmessage: ((event: { data: string }) => void) | null;
   onerror: (() => void) | null;
   onclose: ((event: { code: number }) => void) | null;
+  setAudioLoading?(loading: boolean): void;
 }
 export class PollingConnection implements RoomConnection {
   readonly transport = "polling";
@@ -31,7 +33,17 @@ export class PollingConnection implements RoomConnection {
   private connectionId = crypto.randomUUID();
   private leaving = false;
   private heartbeatAt = Infinity;
+  private audioLoading = false;
+  private spectator = false;
+  private actions = 0;
+  setAudioLoading(loading: boolean) {
+    if (this.audioLoading === loading) return;
+    this.audioLoading = loading;
+    clearTimeout(this.timer);
+    if (!loading) void this.poll();
+  }
   constructor(private code: string, private token: string, name: string, role: string) {
+    this.spectator = role === "spectator";
     queueMicrotask(async () => {
       try {
         const packet = await this.request("join", { name, role });
@@ -66,9 +78,11 @@ export class PollingConnection implements RoomConnection {
     });
     const packet = await response.json() as RoomPacket;
     if (!response.ok) {
-      if (response.status === 409 && kind !== "join") this.close(4001);
+      if (response.status === 403) this.close(4003);
+      else if (response.status === 409 && kind !== "join") this.close(4001);
       else if (response.status === 401) this.close(4000);
       else if (response.status === 404) this.close(4002);
+      if ([429, 503].includes(response.status)) throw new BusyError(packet.error || "服务繁忙");
       throw new Error(packet.error || "请求失败");
     }
     if (typeof packet.heartbeatIn === "number" && Number.isFinite(packet.heartbeatIn)) {
@@ -86,23 +100,28 @@ export class PollingConnection implements RoomConnection {
     if (packet.state && packet.version >= this.version) {
       this.version = packet.version;
       this.phase = packet.state.phase;
+      this.spectator = packet.state.players.find(p => p.id === packet.me)?.role === "spectator";
       this.emit({ type: "state", state: packet.state, now: packet.now });
     }
   }
   private schedule() {
     clearTimeout(this.timer);
-    if (this.readyState !== 1 || this.leaving) return;
+    if (this.readyState !== 1 || this.leaving || this.audioLoading || this.actions) return;
     const delay = document.visibilityState === "hidden" ? 10000 :
-      ["lobby", "finished"].includes(this.phase) ? 2000 : activeInterval;
-    this.timer = setTimeout(() => void this.poll(), Math.min(10000, delay * 2 ** this.failures));
+      this.spectator ? 3000 : ["lobby", "finished"].includes(this.phase) ? 2000 : activeInterval;
+    this.timer = setTimeout(() => void this.poll(), Math.min(10000, delay * (0.9 + Math.random() * 0.2) * 2 ** this.failures));
   }
   private async poll() {
-    if (this.polling || this.readyState !== 1 || this.leaving) return;
+    if (this.polling || this.readyState !== 1 || this.leaving || this.audioLoading || this.actions) return;
     this.polling = true;
     try {
       this.apply(await this.request("poll", { version: this.version, heartbeat: Date.now() >= this.heartbeatAt }));
       this.failures = 0;
-    } catch {
+    } catch (error) {
+      if (error instanceof BusyError) {
+        this.failures = Math.min(3, this.failures + 1);
+        return;
+      }
       if (this.readyState === 1 && !this.leaving && ++this.failures >= 4) {
         this.onerror?.();
         this.close(4000);
@@ -122,18 +141,25 @@ export class PollingConnection implements RoomConnection {
       this.controller.abort();
     }
     const requestId = crypto.randomUUID();
+    this.actions++;
+    clearTimeout(this.timer);
     return (async () => {
-      // Retry the same operation ID, including toggles such as ready.
-      for (let attempt = 0; attempt < 2; attempt++) {
-        try {
-          this.apply(await this.request("action", { requestId, message }, true));
-          return;
-        } catch {
-          if (this.readyState !== 1) return;
+      try {
+        // Retry the same operation ID, including toggles such as ready.
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try {
+            this.apply(await this.request("action", { requestId, message }, true));
+            return;
+          } catch (error) {
+            if (this.readyState !== 1) return;
+            if (error instanceof BusyError && attempt < 2) {
+              await new Promise(resolve => setTimeout(resolve, 700 * (attempt + 1) + Math.random() * 600));
+            } else if (attempt >= 1) break;
+          }
         }
-      }
-      this.emit({ type: "error", message: "操作提交失败，正在重新连接" });
-      this.close(4000);
+        this.emit({ type: "error", message: "操作提交失败，正在重新连接" });
+        this.close(4000);
+      } finally { this.actions--; this.schedule(); }
     })();
   }
   close(code = 1000) {

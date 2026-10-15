@@ -9,7 +9,7 @@ const bundle = await build({ entryPoints: ["src/connection.ts"], bundle: true, w
 const { PollingConnection } = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString("base64")}`);
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const response = (body, status = 200) => new Response(JSON.stringify(body), { status });
-const packet = (version, phase = "lobby") => ({ version, now: Date.now(), me: "player", heartbeatIn: 30000, state: { phase } });
+const packet = (version, phase = "lobby") => ({ version, now: Date.now(), me: "player", heartbeatIn: 30000, state: { phase, players: [{ id: 'player', role: 'player' }] } });
 
 async function fixture(run) {
   const original = { fetch: globalThis.fetch, document: globalThis.document };
@@ -87,8 +87,43 @@ test("heartbeat hints share ordinary polls and successful actions defer the next
   } finally { f.cleanup(); }
 });
 
+test('audio downloads pause ordinary polls and resume with an immediate state sync', async () => {
+  const f = await fixture(() => response(packet(2)));
+  try {
+    f.connection.setAudioLoading(true);
+    f.connection.send(JSON.stringify({ type: 'ping' }));
+    await tick();
+    assert.equal(f.requests.filter(r => r.kind === 'poll').length, 0);
+    await f.connection.send(JSON.stringify({ type: 'guess', card: 1, round: 1 }));
+    assert.equal(f.requests.filter(r => r.kind === 'action').length, 1);
+    assert.equal(f.states.length, 2, 'actions still update state while audio is loading');
+    f.connection.setAudioLoading(false);
+    await tick();
+    assert.equal(f.requests.filter(r => r.kind === 'poll').length, 1);
+  } finally { f.cleanup(); }
+});
+
+test('rate-limited polls back off without disconnecting, and actions retry with one operation ID', async () => {
+  let actions = 0;
+  const f = await fixture(r => r.kind === 'poll' || ++actions < 2
+    ? response({ error: 'Resource rate limit' }, 429) : response(packet(2, 'playing')));
+  try {
+    for (let i = 0; i < 5; i++) {
+      f.connection.send(JSON.stringify({ type: 'ping' }));
+      await tick();
+    }
+    assert.equal(f.connection.readyState, 1);
+    assert.deepEqual(f.closed, []);
+    await f.connection.send(JSON.stringify({ type: 'ready' }));
+    const requests = f.requests.filter(r => r.kind === 'action');
+    assert.equal(requests.length, 2);
+    assert.equal(requests[0].body.requestId, requests[1].body.requestId);
+    assert.equal(f.states.at(-1).phase, 'playing');
+  } finally { f.cleanup(); }
+});
+
 test("expired heartbeat reconnects but displaced tabs and missing rooms stop", async () => {
-  for (const [status, code] of [[401, 4000], [409, 4001], [404, 4002]]) {
+  for (const [status, code] of [[401, 4000], [409, 4001], [404, 4002], [403, 4003]]) {
     const f = await fixture(() => response({ error: "Unavailable" }, status));
     try {
       f.connection.send(JSON.stringify({ type: "ping" }));

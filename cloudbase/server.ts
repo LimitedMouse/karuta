@@ -1,10 +1,10 @@
 import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { audioLoader } from "./audio";
 import { cloudStore } from "./store";
 import { handle } from "./http";
 
 const store = cloudStore();
+const loadAudio = audioLoader(__dirname);
 createServer(async (req, res) => {
   try {
     const parts: Buffer[] = [];
@@ -23,7 +23,7 @@ createServer(async (req, res) => {
       origins: process.env.ALLOWED_ORIGINS ?? "https://www.bilibili.com,https://www.bilibilitoy.com",
       audioBase: process.env.AUDIO_BASE_URL ?? "",
       // The loader receives only the song path selected by the validated room state.
-      audioLoader: audio => readFile(join(__dirname, audio.replace(/^\//, ""))),
+      audioLoader: loadAudio,
     });
     res.writeHead(response.status, Object.fromEntries(response.headers));
     res.end(Buffer.from(await response.arrayBuffer()));

@@ -31,6 +31,34 @@ async function fixture() {
   return { store, code, tokens, players, action, change, start };
 }
 
+test('kicked sessions cannot poll, act or rejoin after restoring the room', async () => {
+  const f = await fixture();
+  await f.action(0, { type: 'role', role: 'spectator' });
+  await f.action(0, { type: 'kick', playerId: f.players[1].me });
+  for (const kind of ['poll', 'action', 'join']) {
+    await assert.rejects(operate(f.store, f.code, kind, { token: f.tokens[1], name: 'Again',
+      requestId: crypto.randomUUID(), message: { type: 'ready' } }), e => e.status === 403);
+  }
+  const doc = await f.store.get(f.code);
+  assert.equal(doc.game.state.host, f.players[0].me);
+  assert.equal(doc.game.state.players.length, 1);
+});
+
+test('16 simultaneous audio requests share an in-flight room read, without stale authorization', async () => {
+  const f = await fixture();
+  await f.start();
+  const doc = await f.store.get(f.code);
+  let reads = 0;
+  const store = { ...f.store, async get(code) { reads++; await new Promise(resolve => setTimeout(resolve, 5)); return f.store.get(code); } };
+  const loader = async () => new Uint8Array([1, 2, 3]);
+  const clips = await Promise.all(Array.from({ length: 16 }, () => roundAudio(store, f.code, doc.game.state.audio, '', loader)));
+  assert.equal(reads, 1);
+  assert.ok(clips.every(bytes => bytes.length === 3));
+  await f.action(0, { type: 'reset' });
+  await assert.rejects(roundAudio(store, f.code, doc.game.state.audio, '', loader), e => e.status === 404);
+  assert.equal(reads, 2);
+});
+
 test("four-digit codes preserve leading zeroes and collisions never overwrite an existing room", async t => {
   const values = [0, 0, 0x80000000];
   t.mock.method(crypto, "getRandomValues", array => { array[0] = values.shift(); return array; });

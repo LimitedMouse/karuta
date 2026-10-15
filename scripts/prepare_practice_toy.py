@@ -8,14 +8,14 @@ from mutagen.mp3 import MP3
 
 ROOT = Path(__file__).resolve().parents[1]
 
-def main():
+def main(output='dist-practice-toy'):
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     songs = json.loads((ROOT / 'src/songs.json').read_text(encoding='utf-8'))
     def convert(song):
         relative = song['audio'].lstrip('/')
         source = ROOT / 'public' / relative
-        target = ROOT / 'dist-practice-toy' / relative
-        if target.parent != ROOT / 'dist-practice-toy/audio':
+        target = ROOT / output / relative
+        if target.parent != ROOT / output / 'audio':
             raise ValueError(f'Invalid song path: {relative}')
         subprocess.run([ffmpeg, '-hide_banner', '-loglevel', 'error', '-y', '-i', str(source),
                         '-t', '40', '-map', '0:a:0', '-c:a', 'libmp3lame', '-b:a', '48k',

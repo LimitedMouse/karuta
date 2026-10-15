@@ -133,7 +133,7 @@ export default function StudyCenter() {
     (filter !== "starred" || progress[song.id]?.starred) &&
     (filter !== "weak" || selectCards([song], progress, "weak", now, 1).length));
 
-  return <div className="study-center">
+  return <div className={"study-center" + (session ? " study-training" : "")}>
     {notice && <div className="study-notice" role="status">{notice}</div>}
     {!session ? <>
       <div className="study-heading"><h1>记忆训练</h1><BookOpen size={38} /></div>

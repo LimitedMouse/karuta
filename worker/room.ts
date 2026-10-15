@@ -44,9 +44,10 @@ export class RoomCore {
   state = empty();
   target = 0;
   queue: number[] = [];
+  kicked: string[] = [];
   constructor(public ctx: RoomContext, public env: RoomEnv) {
     ctx.blockConcurrencyWhile(async () => {
-      const saved = await ctx.storage.get<{ state: RoomState; target: number; queue?: number[] }>("game");
+      const saved = await ctx.storage.get<{ state: RoomState; target: number; queue?: number[]; kicked?: string[] }>("game");
       if (saved) {
         this.state = { ...empty(), ...saved.state };
         if (this.state.duration !== 15 && this.state.duration !== 30) {
@@ -55,6 +56,7 @@ export class RoomCore {
             this.state.deadline = Math.min(this.state.deadline, this.state.startsAt + 30000);
         }
         this.target = saved.target;
+        this.kicked = saved.kicked ?? [];
         // Old in-progress rooms finish their existing board without adding new rounds.
         this.queue = saved.queue ?? shuffled(this.state.board.filter(id =>
           !this.state.removed.includes(id) && id !== this.target));
@@ -104,8 +106,8 @@ export class RoomCore {
       : [];
   }
   electHost() {
-    if (!this.participants().some(p => p.id === this.state.host && p.online))
-      this.state.host = this.participants().find(p => p.online)?.id ?? "";
+    if (!this.state.players.some(p => p.id === this.state.host && p.online))
+      this.state.host = this.participants().find(p => p.online)?.id ?? this.state.players.find(p => p.online)?.id ?? "";
   }
   cancelStart() {
     if (this.state.phase !== "starting") return;
@@ -164,7 +166,7 @@ export class RoomCore {
   }
   async save() {
     this.reconcile();
-    await this.ctx.storage.put("game", { state: this.state, target: this.target, queue: this.queue });
+    await this.ctx.storage.put("game", { state: this.state, target: this.target, queue: this.queue, kicked: this.kicked });
     await this.schedule();
     const message = JSON.stringify({ type: "state", state: this.state, now: Date.now() });
     for (const ws of this.ctx.getWebSockets()) {
@@ -211,6 +213,7 @@ export class RoomCore {
     if (!/^[a-f0-9-]{36}$/.test(secret)) throw new Error("Invalid token");
     const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret));
     const token = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+    if (this.kicked.includes(token)) throw new Error("你已被房主移出房间");
     let player = this.state.players.find(p => p.id === token);
     if (!player) {
       if (!name || name === "玩家") throw new Error("Choose a nickname");
@@ -245,6 +248,13 @@ export class RoomCore {
       if (player.role === "player" && editable(s)) this.clearReady();
       s.players = s.players.filter(p => p.id !== player.id);
       ws.close(4002, "Left room");
+    } else if (msg.type === "kick" && player.id === s.host && msg.playerId !== player.id) {
+      const target = s.players.find(p => p.id === msg.playerId);
+      if (!target) return;
+      if (target.role === "player" && editable(s)) this.clearReady();
+      this.kicked.push(target.id);
+      s.players = s.players.filter(p => p.id !== target.id);
+      for (const socket of this.ctx.getWebSockets(target.id)) socket.close(4003, "Removed by host");
     } else if (msg.type === "role" && editable(s) && (msg.role === "player" || msg.role === "spectator")) {
       if (msg.role === player.role) return;
       if (msg.role === "player" && this.participants().length >= MAX_PLAYERS) {
@@ -259,8 +269,9 @@ export class RoomCore {
       player.role = msg.role;
       player.teamId = undefined;
       player.ready = false;
-    } else if (msg.type.startsWith("team-") && editable(s) && s.mode === "teams" && player.role === "player") {
+    } else if (msg.type.startsWith("team-") && editable(s) && s.mode === "teams" && (player.role === "player" || player.id === s.host)) {
       if (msg.type === "team-create") {
+        if (player.role !== "player" && !msg.empty) return;
         if (s.teams.length >= MAX_TEAMS || (msg.empty && player.id !== s.host)) return;
         this.clearReady();
         const team = this.createTeam();
@@ -268,7 +279,7 @@ export class RoomCore {
       } else if (msg.type === "team-join") {
         const member = msg.playerId && player.id === s.host
           ? this.participants().find(p => p.id === msg.playerId) : player;
-        if (!member || (msg.playerId && msg.playerId !== player.id && player.id !== s.host) ||
+        if (!member || member.role !== "player" || (msg.playerId && msg.playerId !== player.id && player.id !== s.host) ||
             (msg.teamId !== "" && !s.teams.some(t => t.id === msg.teamId))) return;
         if (member.teamId === (msg.teamId || undefined)) return;
         this.clearReady();

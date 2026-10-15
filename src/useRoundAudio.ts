@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import type { RoomState } from "./shared";
 import { roundAudioUrl, assetUrl } from "./urls";
+import { downloadAudio } from "./audioDownload";
 
 export function useRoundAudio(room: RoomState | null, connected: boolean, tpzIntro: boolean | undefined,
   muted: boolean, volume: number, offset: RefObject<number>) {
@@ -38,10 +39,7 @@ export function useRoundAudio(room: RoomState | null, connected: boolean, tpzInt
           let pending = buffers.current.get(asset);
           if (pending) return pending;
           // Decode during countdown; late joins seek to the shared server clock.
-          pending = fetch(asset, { signal: AbortSignal.timeout(10000) }).then(async (response) => {
-            if (!response.ok) throw new Error("Audio download failed");
-            return ctx.decodeAudioData(await response.arrayBuffer());
-          });
+          pending = downloadAudio(asset, controller.signal).then(bytes => ctx.decodeAudioData(bytes));
           buffers.current.set(asset, pending);
           if (buffers.current.size > 4) {
             buffers.current.delete(buffers.current.keys().next().value!);
@@ -90,6 +88,8 @@ export function useRoundAudio(room: RoomState | null, connected: boolean, tpzInt
     return () => {
       cancelled = true;
       controller.abort();
+      // Pending downloads belong to this effect's abort signal, not a new round.
+      buffers.current.clear();
       source.current?.stop();
       source.current = null;
       introSource.current?.stop();

@@ -3,7 +3,7 @@ import songs from "../src/songs.json";
 import type { RoomState, RoomPacket } from "../src/shared";
 import { randomRoomCode, POLLING_HEARTBEAT_MS } from "../src/shared";
 
-export type Snapshot = { state: RoomState; target: number; queue: number[] };
+export type Snapshot = { state: RoomState; target: number; queue: number[]; kicked?: string[] };
 export interface RoomDocument {
   game: Snapshot;
   sessions: Record<string, number>;
@@ -88,6 +88,7 @@ export async function operate(store: RoomStore, code: string, kind: string, body
     const doc = await store.get(code);
     const now = Date.now();
     const state = doc?.game.state;
+    if (doc?.game.kicked?.includes(id)) throw new ApiError(403, "你已被房主移出房间");
     if (doc?.connections?.[id] && doc.connections[id] !== body.connectionId) throw new ApiError(409, "已在其他页面连接");
     if (doc && doc.expiresAt > now && state?.players.some(p => p.id === id && p.online) &&
         doc.sessions[id] && now - doc.sessions[id] < POLLING_HEARTBEAT_MS &&
@@ -100,6 +101,7 @@ export async function operate(store: RoomStore, code: string, kind: string, body
   }
   return store.transaction<RoomPacket>(code, async doc => {
     if (!doc || doc.expiresAt <= Date.now()) throw new ApiError(404, "房间不存在或已过期");
+    if (doc.game.kicked?.includes(id)) throw new ApiError(403, "你已被房主移出房间");
     if (kind !== "join" && doc.connections?.[id] && doc.connections[id] !== body.connectionId)
       throw new ApiError(409, "已在其他页面连接");
     const key = `${id}:${body.requestId}`;
@@ -149,7 +151,7 @@ export async function operate(store: RoomStore, code: string, kind: string, body
     for (const playerId of Object.keys(doc.connections ?? {})) {
       if (!room.state.players.some(p => p.id === playerId)) delete doc.connections![playerId];
     }
-    const game = clean({ state: room.state, target: room.target, queue: room.queue });
+    const game = clean({ state: room.state, target: room.target, queue: room.queue, kicked: room.kicked });
     const changed = before !== JSON.stringify(game.state);
     const version = doc.version + (changed ? 1 : 0);
     const error = messages.map(value => JSON.parse(value)).find(value => value.type === "error");
@@ -167,8 +169,17 @@ export async function operate(store: RoomStore, code: string, kind: string, body
   });
 }
 export type AudioLoader = (audio: string) => Promise<Uint8Array>;
+const audioReads = new WeakMap<RoomStore, Map<string, Promise<RoomDocument | undefined>>>();
+async function audioRoom(store: RoomStore, code: string) {
+  let reads = audioReads.get(store);
+  if (!reads) { reads = new Map(); audioReads.set(store, reads); }
+  let pending = reads.get(code);
+  if (!pending) { pending = store.get(code); reads.set(code, pending); }
+  try { return await pending; }
+  finally { if (reads.get(code) === pending) reads.delete(code); }
+}
 export async function roundAudio(store: RoomStore, code: string, path: string, audioBase: string, loader?: AudioLoader) {
-  const doc = await store.get(code);
+  const doc = await audioRoom(store, code);
   const now = Date.now();
   const state = doc?.game.state;
   if (!doc || doc.expiresAt <= now || !state || state.audio !== path ||
