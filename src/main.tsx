@@ -22,7 +22,6 @@ import { TeamRoster } from "./TeamRoster";
 import { apiUrl, assetUrl, roomUrl } from "./urls";
 import { connectRoom, type RoomConnection } from "./connection";
 import { useRoundAudio } from "./useRoundAudio";
-import { useBoardViewport } from "./useBoardViewport";
 import { playerToken, readPreference, writePreference } from "./identity";
 
 const token = playerToken();
@@ -74,7 +73,6 @@ function App() {
   const spectators = room?.players.filter((p) => p.role === "spectator") ?? [];
   const host = room?.host === me;
   const idle = !room || room.phase === "lobby" || room.phase === "finished";
-  const boardRef = useBoardViewport(tab === "play" && !idle, `${room?.phase}:${room?.total}:${room?.showWorks}`);
   const editable = idle || room?.phase === "starting";
   const hideWorks = tab === "play" && !!room && !room.showWorks;
   const canGuess = connected && player?.role === "player" && !player.locked &&
@@ -680,8 +678,7 @@ function App() {
             )}
           </>
         )}
-        <div className={"board-area " + (tab === "play" && room?.board.length ? "match-board " : "") + (hideWorks ? "hide-works" : "")}
-          style={{ "--board-rows": Math.ceil(displayed.length / 6), "--board-gap-total": `${(Math.ceil(displayed.length / 6) - 1) * 6}px` } as React.CSSProperties}>
+        <div className={"board-area " + (tab === "play" && room?.board.length ? "match-board " : "") + (hideWorks ? "hide-works" : "")}>
         <div className="board-heading">
           <h2>
             {tab === "library"
@@ -715,7 +712,6 @@ function App() {
           </section>
         )}
         <section
-          ref={boardRef}
           className={"board " + (displayed.length === 12 ? "compact" : "")}
           aria-label="卡牌列表"
         >

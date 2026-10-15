@@ -942,7 +942,7 @@ footer span:first-child {
   text-overflow: ellipsis;
 }
 .in-match .board.compact {
-  width: min(100%, max(440px, calc((100svh - 470px) * 2.1)));
+  width: 100%;
 }
 .in-match .card-caption {
   height: 38px;
@@ -1017,10 +1017,6 @@ footer span:first-child {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     width: 100%;
     gap: 6px;
-  }
-  .match-board .card-image {
-    aspect-ratio: auto;
-    height: min(calc((100cqw - 30px) * 10 / 42), max(24px, calc((100svh - 100px - var(--board-gap-total)) / var(--board-rows) - var(--caption-height))));
   }
   .match-board .card img { object-fit: contain; }
   .match-board .card-caption, .in-match .match-board .card-caption {
