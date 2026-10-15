@@ -171,31 +171,31 @@ export default function StudyCenter() {
       <div className="study-session-bar"><button className="secondary" onClick={() => setSession(null)}><ChevronLeft size={16} />结束本组</button>
         <span>{mode?.title}</span><span>已练 {session.completed} 次 · 剩余 {session.queue.length} 张</span></div>
       <div className="study-question">
-        <h1>{session.mode === "cards" ? "回忆曲名与作品" : "选择对应的作品"}</h1>
         <StudyAudio key={session.serial} path={song.audio!} seconds={session.seconds} offset={offset} autoPlay onPlayed={() => setPlayed(true)} />
       </div>
-      {session.mode !== "cards" && <div className="study-choices">{choices.map((id, index) => {
+      {session.mode === "cards" ? <div className="study-recall-card">
+        {revealed ? <><img src={assetUrl(song.cover)} alt={song.work} width="168" height="240" />
+          <div className="study-recall-label"><strong>{song.title}</strong><span>{song.work} · {song.kind}</span></div></>
+          : <button className="primary" disabled={!played} onClick={() => setRevealed(true)}>揭晓答案</button>}
+      </div> : <div className="study-choices">{choices.map((id, index) => {
         const entry = byId.get(id)!;
         return <button key={id} className={"study-choice " + (revealed && id === song.id ? "is-correct " : "") + (revealed && id === picked && wrong ? "is-wrong" : "")}
           disabled={revealed || !played} onClick={() => choose(id)} aria-label={`选项 ${index + 1} ${entry.work}`}>
-          <img src={assetUrl(entry.cover)} alt="" width="168" height="240" /><span><small>{index + 1}</small>{entry.work}</span>
-          {revealed && id === song.id && <Check size={20} className="study-choice-check" />}</button>;
+          <img src={assetUrl(entry.cover)} alt="" width="168" height="240" />
+          <span className="study-choice-label"><span><small>{index + 1}</small> {entry.work}</span>
+            {revealed && id === song.id && <strong>{song.title}</strong>}</span>
+          {revealed && (id === song.id || (id === picked && wrong)) && <b className={"study-choice-status" + (id !== song.id ? " is-wrong" : "")}>
+            {id === song.id ? (wrong ? "正确答案" : "答对了") : "答错了"}</b>}</button>;
       })}</div>}
-      <div className="study-feedback">{!revealed ? <div className="study-reveal">
-        {session.mode === "cards" && <button className="primary" disabled={!played} onClick={() => setRevealed(true)}>揭晓答案</button>}
-      </div> : <section className="study-answer" aria-label="训练答案" aria-live="polite">
-        <img src={assetUrl(song.cover)} alt={song.work} width="112" height="160" />
-        <div className="study-answer-text"><span className="study-kicker">{picked === null ? "揭晓答案" : wrong ? "再记一次" : "选对了"}</span>
-          <h2>{song.title}</h2><p>{song.work} · {song.kind}</p>{song.aliases.length > 0 && <p className="study-aliases">也叫：{song.aliases.join(" / ")}</p>}
-          <button className={"study-star " + (progress[song.id]?.starred ? "is-starred" : "")} onClick={() => toggleStar(song.id)}
-            aria-label="收藏当前曲目" aria-pressed={!!progress[song.id]?.starred}><Star size={16} />{progress[song.id]?.starred ? "已收藏" : "加入收藏"}</button>
-          <div className="study-ratings">{wrong ? <button className="study-rating again" onClick={() => rate("again")}><b>继续</b></button> : <>
-            <button className="study-rating again" onClick={() => rate("again")}><b>忘了</b></button>
-            <button className="study-rating hard" onClick={() => rate("hard")}><b>模糊</b></button>
-            <button className="study-rating good" onClick={() => rate("good")}><b>记住了</b></button>
-          </>}</div>
-        </div>
-      </section>}</div>
+      <div className="study-ratings" style={{ visibility: revealed ? "visible" : "hidden" }} aria-hidden={!revealed}>
+        {wrong ? <button className="study-rating again" disabled={!revealed} onClick={() => rate("again")}><b>继续</b></button> : <>
+          <button className="study-rating again" disabled={!revealed} onClick={() => rate("again")}><b>忘了</b></button>
+          <button className="study-rating hard" disabled={!revealed} onClick={() => rate("hard")}><b>模糊</b></button>
+          <button className="study-rating good" disabled={!revealed} onClick={() => rate("good")}><b>记住了</b></button>
+        </>}
+        <button className={"study-star " + (progress[song.id]?.starred ? "is-starred" : "")} disabled={!revealed}
+          onClick={() => toggleStar(song.id)} aria-label="收藏当前曲目" aria-pressed={!!progress[song.id]?.starred}><Star size={18} /></button>
+      </div>
     </> : <section className="study-summary">
       <Check size={40} /><h1>这一组练完了</h1><p>{session.initial} 首曲目，共回忆 {session.completed} 次。</p>
       <div className="study-summary-score"><strong>{session.remembered}<small> / {session.completed}</small></strong><span>标记为“记住了”的次数</span></div>

@@ -4,7 +4,6 @@
 .header nav button { white-space: nowrap; }
 main.play-main, main.study-main { max-width: 1440px; padding: 12px 24px; }
 .play-main .page-heading, .play-main footer { display: none; }
-.play-main:not(.in-match) .board-area { display: none; }
 .play-main .entry { margin: 0; padding: 24px 0; }
 .play-main .room-bar { padding: 6px 0; }
 .play-main .mode-bar { padding-top: 6px; }

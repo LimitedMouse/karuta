@@ -74,7 +74,7 @@ function App() {
   const host = room?.host === me;
   const idle = !room || room.phase === "lobby" || room.phase === "finished";
   const editable = idle || room?.phase === "starting";
-  const hideWorks = tab === "play" && !!room && !room.showWorks;
+  const hideWorks = tab === "play" && !idle && !!room && !room.showWorks;
   const canGuess = connected && player?.role === "player" && !player.locked &&
     !actionPending && room?.phase === "playing" && now < room.deadline;
   const seconds = room
@@ -322,7 +322,7 @@ function App() {
     }
   }
   const displayed =
-    room?.board.length && tab === "play"
+    room?.board.length && tab === "play" && !idle
       ? room.board.map((id) => byId.get(id)!)
       : songs;
 
@@ -678,12 +678,12 @@ function App() {
             )}
           </>
         )}
-        <div className={"board-area " + (tab === "play" && room?.board.length ? "match-board " : "") + (hideWorks ? "hide-works" : "")}>
+        <div className={"board-area " + (tab === "play" && !idle && room?.board.length ? "match-board " : "") + (hideWorks ? "hide-works" : "")}>
         <div className="board-heading">
           <h2>
             {tab === "library"
               ? "全部曲目"
-              : room?.board.length
+              : !idle && room?.board.length
                 ? "牌阵"
                 : "本期卡面"}
             <span>{displayed.length}</span>
@@ -746,7 +746,7 @@ function App() {
                     alt={hideWorks ? `卡牌 ${song.id}` : song.work}
                     width="336"
                     height="480"
-                    loading={room?.board.length || index < 12 ? "eager" : "lazy"}
+                    loading={!idle || index < 12 ? "eager" : "lazy"}
                     draggable={false}
                   />
                   <span className="card-number">
