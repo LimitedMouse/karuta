@@ -10,6 +10,10 @@ export function assetUrl(path: string): string {
   return `${env.BASE_URL}${path.replace(/^\//, "")}`;
 }
 
+export function roundAudioUrl(path: string): string {
+  return path.startsWith("/audio/") ? assetUrl(path) : apiUrl(path);
+}
+
 export function roomUrl(code?: string): string {
   const url = new URL(location.href);
   url.searchParams.delete("room");

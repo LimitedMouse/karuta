@@ -1,6 +1,8 @@
 node_modules/
 dist/
 dist-toy/
+dist-practice/
+dist-practice-toy/
 .wrangler/
 output/
 *.log

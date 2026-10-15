@@ -24,6 +24,8 @@ import { useRoundAudio } from "./useRoundAudio";
 import { playerToken, readPreference, writePreference } from "./identity";
 
 const token = playerToken();
+const practice = (import.meta as ImportMeta & { env: { MODE: string } }).env.MODE === "practice";
+const StudyCenter = React.lazy(() => import("./StudyCenter"));
 const byId = new Map(songs.map((s) => [s.id, s]));
 type Entry = { create: boolean; code: string; role: Role };
 
@@ -35,7 +37,7 @@ function App() {
   const [code, setCode] = useState(
     new URLSearchParams(location.search).get("room") || "",
   );
-  const [tab, setTab] = useState<"play" | "library">("play");
+  const [tab, setTab] = useState<"play" | "library" | "study">(practice ? "study" : "play");
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
@@ -139,7 +141,9 @@ function App() {
         b.toString(16).padStart(2, "0"),
       ).join(""),
     );
-    const ws = connectRoom(value, token, nickname, desiredRole);
+    const ws = practice
+      ? new (await import("./practice")).PracticeConnection(token, nickname)
+      : connectRoom(value, token, nickname, desiredRole);
     const previous = socket.current;
     socket.current = ws;
     previous?.close();
@@ -168,10 +172,10 @@ function App() {
       setBusy(false);
       setConnected(true);
       setError("");
-      setStatus("已连接");
+      setStatus(practice ? "本地练习" : "已连接");
       setCode(value);
       history.replaceState(null, "", `?room=${value}`);
-      if (ws.transport !== "polling") {
+      if (ws.transport !== "polling" && ws.transport !== "local") {
         ping();
         document.addEventListener("visibilitychange", resume);
         heartbeat = setInterval(() => {
@@ -233,7 +237,8 @@ function App() {
     try {
       await unlock().catch(() => {});
       let value = entry.code;
-      if (entry.create) {
+      if (entry.create && practice) value = "0000";
+      else if (entry.create) {
         const response = await fetch(apiUrl("/api/rooms"), { method: "POST", signal: AbortSignal.timeout(10000) });
         if (!response.ok) throw new Error();
         value = ((await response.json()) as { code: string }).code;
@@ -327,11 +332,13 @@ function App() {
           <span>KARUTA</span>
         </a>
         <nav>
+          {practice && <button className={tab === "study" ? "active" : ""} disabled={!!room}
+            onClick={() => setTab("study")}>记忆训练</button>}
           <button
             className={tab === "play" ? "active" : ""}
             onClick={() => setTab("play")}
           >
-            对局
+            {practice ? "模拟比赛" : "对局"}
           </button>
           <button
             className={tab === "library" ? "active" : ""}
@@ -341,12 +348,13 @@ function App() {
             曲库 <span>{songs.length}</span>
           </button>
         </nav>
-        <span className="demo">DEMO 01</span>
+        {!practice && <span className="demo">DEMO 01</span>}
       </header>
-      <main className={tab === "play" && !idle ? "in-match" : ""}>
+      {tab === "study" ? <main><React.Suspense fallback={<p>正在打开训练区…</p>}><StudyCenter /></React.Suspense></main>
+      : <main className={tab === "play" && !idle ? "in-match" : ""}>
         {(tab === "library" || room) && (
           <div className="page-heading">
-            <h1>{tab === "library" ? "曲库" : "对局室"}</h1>
+            <h1>{tab === "library" ? "曲库" : practice ? "练习室" : "对局室"}</h1>
           </div>
         )}
         {error && (
@@ -372,21 +380,21 @@ function App() {
                 aria-label="昵称"
               />
             </label>
-            <div className="segments entry-role" aria-label="入房身份">
+            {!practice && <div className="segments entry-role" aria-label="入房身份">
               <button className={role === "player" ? "selected" : ""} aria-pressed={role === "player"}
                 onClick={() => setRole("player")} disabled={busy}>参赛</button>
               <button className={role === "spectator" ? "selected" : ""} aria-pressed={role === "spectator"}
                 onClick={() => setRole("spectator")} disabled={busy}>观战</button>
-            </div>
+            </div>}
             <button
               className="primary"
               onClick={() => requestEntry(true)}
               disabled={busy}
             >
               <Play size={16} />
-              创建房间
+              {practice ? "进入练习" : "创建房间"}
             </button>
-            <span className="entry-divider" />
+            {!practice && <><span className="entry-divider" />
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -405,20 +413,20 @@ function App() {
                 {role === "spectator" ? "观战" : "加入"}
                 <ArrowRight size={17} />
               </button>
-            </form>
+            </form></>}
           </section>
         )}
         {tab === "play" && room && (
           <>
             <section className="room-bar">
               <div className="room-code">
-                <span>房间</span>
-                <strong>{room.code}</strong>
+                <span>{practice ? "单人练习" : "房间"}</span>
+                {!practice && <><strong>{room.code}</strong>
                 <button className="icon" title="复制房间码" aria-label="复制房间码" onClick={copy}>
                   <Copy size={16} />
-                </button>
+                </button></>}
               </div>
-              <div className="room-members">
+              {!practice && <div className="room-members">
                 <div className="segments room-role" aria-label="我的身份">
                   <button aria-pressed={player?.role === "player"} className={player?.role === "player" ? "selected" : ""}
                     disabled={!editable || !connected || (player?.role !== "player" && participants.length >= MAX_PLAYERS)}
@@ -434,30 +442,30 @@ function App() {
                     <span key={p.id}>{p.name}{p.id === me ? "（你）" : ""}{!p.online ? ` · 离线 ${Math.max(0, Math.ceil((p.leaveAt - now) / 1000))}s` : ""}</span>
                   )) : <span>暂无观众</span>}</div>
                 </details>
-              </div>
+              </div>}
               <span
                 className={
                   "connection " + (!connected ? "offline" : "")
                 }
               >
                 <i />
-                {status} <small>{latency} ms</small>
+                {status} {!practice && <small>{latency} ms</small>}
               </span>
               <button className="icon" title="退出房间" disabled={busy} onClick={() => void leave()}>
                 <LogOut size={18} />
               </button>
             </section>
-            <div className="mode-bar">
+            {!practice && <div className="mode-bar">
               <div className="segments mode-switch" aria-label="比赛模式">
                 {([['solo', '个人赛'], ['teams', '自由组队']] as const).map(([mode, label]) => <button key={mode}
                   className={room.mode === mode ? "selected" : ""} aria-pressed={room.mode === mode}
                   disabled={!editable || !host || !connected} onClick={() => send({ type: "settings", mode })}>{label}</button>)}
               </div>
               <span>{room.mode === "teams" ? "团队积分" : "个人积分"}</span>
-            </div>
+            </div>}
             <section className="match-bar">
               {room.mode === "teams" ? <TeamRoster room={room} me={me} now={now} editable={editable} connected={connected} send={send} /> : <div className="players">
-                {Array.from({ length: MAX_PLAYERS }, (_, index) => {
+                {Array.from({ length: practice ? 1 : MAX_PLAYERS }, (_, index) => {
                   const p = participants[index];
                   return (
                     <div
@@ -555,7 +563,7 @@ function App() {
                       }}
                     >
                       <Check size={16} />
-                      {player?.ready ? "取消准备" : "准备"}
+                      {player?.ready ? "取消准备" : practice ? "开始练习" : "准备"}
                     </button>
                   ) : <span className="spectator-status"><Eye size={16} />正在观战</span>
                 ) : (
@@ -595,7 +603,7 @@ function App() {
                 </span>
                 <h2>
                   {room.phase === "lobby"
-                    ? participants.length < MIN_PLAYERS ? `等待 ${MIN_PLAYERS - participants.length} 位玩家加入` : !teamsValid ? "等待分组 · 至少两队参赛" : "等待玩家准备"
+                    ? practice ? "选好规则后开始练习" : participants.length < MIN_PLAYERS ? `等待 ${MIN_PLAYERS - participants.length} 位玩家加入` : !teamsValid ? "等待分组 · 至少两队参赛" : "等待玩家准备"
                     : room.phase === "starting"
                       ? "即将自动开始"
                     : room.phase === "countdown"
@@ -759,9 +767,9 @@ function App() {
           <span>
             © 复旦沸点漫画社-第⑨动画研究室&amp;沸点技术组·风吟雨
           </span>
-          <span>{songs.length} 首曲目 · {MIN_PLAYERS}–{MAX_PLAYERS} 位玩家</span>
+          <span>{songs.length} 首曲目 · {practice ? "单人本地练习" : `${MIN_PLAYERS}–${MAX_PLAYERS} 位玩家`}</span>
         </footer>
-      </main>
+      </main>}
       <dialog ref={nicknameDialog} className="nickname-dialog" aria-labelledby="nickname-title" onCancel={() => setPendingEntry(null)}>
         <form onSubmit={e => {
           e.preventDefault();

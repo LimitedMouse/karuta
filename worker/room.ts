@@ -2,7 +2,7 @@ import { matchesTpzNickname } from "./nickname";
 import songs from "../src/songs.json";
 import { MAX_PLAYERS, MAX_SPECTATORS, MAX_TEAMS, MIN_PLAYERS, type Mode, type Player, type RoomState, type Role } from "../src/shared";
 
-export interface RoomEnv { ASSETS: Fetcher }
+export interface RoomEnv { ASSETS: Fetcher; minPlayers?: 1 | 2 }
 export interface Attachment { token: string; lastSeen: number }
 export interface RoomSocket {
   readyState: number;
@@ -128,7 +128,7 @@ export class RoomCore {
       const players = this.participants();
       const grouped = s.mode === "solo" || (players.every(p => s.teams.some(t => t.id === p.teamId)) &&
         new Set(players.map(p => p.teamId)).size >= 2);
-      const ready = grouped && players.length >= MIN_PLAYERS && players.every(p => p.online && p.ready);
+      const ready = grouped && players.length >= (this.env.minPlayers ?? MIN_PLAYERS) && players.every(p => p.online && p.ready);
       if (!ready) this.cancelStart();
       else if (s.phase !== "starting") {
         s.matchId = crypto.randomUUID();

@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFile } from 'node:fs/promises';
+import { build } from 'esbuild';
+
+const bundle = await build({ entryPoints: ['src/practice.ts'], bundle: true, write: false, format: 'esm', platform: 'node' });
+const { PracticeConnection } = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
+const songs = JSON.parse(await readFile('src/songs.json', 'utf8'));
+
+test('one local player starts, hears local audio, scores, skips and times out without network calls', async t => {
+  t.mock.method(globalThis, 'fetch', () => { throw new Error('Practice must not call the network'); });
+  let clock = Date.now();
+  t.mock.method(Date, 'now', () => clock);
+  let state;
+  const connection = new PracticeConnection(crypto.randomUUID(), '练兵');
+  const opened = new Promise(resolve => { connection.onopen = resolve; });
+  connection.onmessage = event => { const packet = JSON.parse(event.data); if (packet.type === 'state') state = packet.state; };
+  t.after(() => connection.close());
+  await opened;
+  const send = message => connection.send(JSON.stringify(message));
+  await send({ type: 'ping' });
+  assert.equal(state.players.length, 1);
+  assert.equal(state.phase, 'lobby');
+  await send({ type: 'settings', duration: 15, randomStart: true });
+  await send({ type: 'ready' });
+  assert.equal(state.phase, 'starting');
+  assert.equal(state.duration, 15);
+  assert.ok(state.audioOffset <= 10);
+  assert.match(state.audio, /^\/audio\/\d+-[a-f0-9]{12}\.mp3$/);
+  const target = songs.find(song => song.audio === state.audio);
+  assert.ok(target);
+  clock = state.startsAt + 1;
+  await send({ type: 'ping' });
+  assert.equal(state.phase, 'playing');
+  assert.equal(state.deadline - state.startsAt, 15000);
+  if (state.board.includes(target.id)) {
+    await send({ type: 'guess', card: target.id, round: state.round, matchId: state.matchId });
+    assert.equal(state.players[0].score, 1);
+  } else await send({ type: 'skip', round: state.round, matchId: state.matchId });
+  assert.equal(state.phase, 'reveal');
+  assert.equal(state.answer, target.id);
+  clock = state.deadline + 1;
+  await send({ type: 'ping' });
+  assert.equal(state.phase, 'countdown');
+  clock = state.startsAt + 15001;
+  await send({ type: 'ping' });
+  assert.equal(state.phase, 'reveal');
+  await send({ type: 'reset' });
+  assert.equal(state.phase, 'lobby');
+  assert.equal(state.players[0].score, 0);
+  await send({ type: 'settings', mode: 'teams' });
+  assert.equal(state.mode, 'solo');
+  await send({ type: 'leave' });
+  assert.equal(connection.readyState, 3);
+});

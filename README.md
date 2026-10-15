@@ -100,6 +100,8 @@ Toy 托管前端、封面及曲库试听音频，对局音频通过后端临时�
 
 ## 更新曲库与素材
 
+本地单人练习：双击根目录的 `start-practice.cmd`，详见 [本地练习说明](docs/PRACTICE.md)。该功能位于独立 `practice/local-training` 分支，使用本地 169 首曲库，支持 15 / 30 秒回合及随机起点，不调用云端。
+
 当前使用新版 169 首曲库；`src/songs.json`、`index.xlsx`、`public/covers/` 和 `public/audio/` 来自同一份迁入包。旧版曲目 ID 的含义不能沿用。原始图片目录 `img/` 和原始音乐目录 `music/` 不纳入版本管理。
 
 `npm run assets` 现在只校验已安装的曲库，不会重新生成或覆盖数据。它检查唯一 ID、资源完整性、内容哈希、336 × 480 WebP 封面、40 秒立体声音频及 TPZ 彩蛋：
