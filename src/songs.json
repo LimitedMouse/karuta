@@ -1,542 +1,1915 @@
 [
   {
+    "id": 1,
+    "character": "",
+    "title": "only my railgun",
+    "work": "某科学的超电磁炮",
+    "kind": "OP1",
+    "cover": "/covers/1.webp?v=5509acfe2eaf",
+    "audio": "/audio/1-1377b0d02323.mp3",
+    "originalTitle": "only my railgun",
+    "aliases": []
+  },
+  {
+    "id": 2,
+    "character": "",
+    "title": "Butter-Fly",
+    "work": "数码宝贝",
+    "kind": "OP",
+    "cover": "/covers/2.webp?v=d74dc5dd5a21",
+    "audio": "/audio/2-3edbb10330e5.mp3",
+    "originalTitle": "Butter-Fly",
+    "aliases": []
+  },
+  {
+    "id": 3,
+    "character": "",
+    "title": "デート・ア・ライブ",
+    "work": "约会大作战",
+    "kind": "OP",
+    "cover": "/covers/3.webp?v=74a6473390c0",
+    "audio": "/audio/3-c73c4eef4c21.mp3",
+    "originalTitle": "デート・ア・ライブ",
+    "aliases": []
+  },
+  {
+    "id": 4,
+    "character": "",
+    "title": "灼け落ちない翼",
+    "work": "Charlotte",
+    "kind": "ED",
+    "cover": "/covers/4.webp?v=bab0bbfaa961",
+    "audio": "/audio/4-f5f6f097e9cf.mp3",
+    "originalTitle": "灼け落ちない翼",
+    "aliases": []
+  },
+  {
     "id": 5,
-    "character": "长崎素世",
-    "title": "春日影",
-    "work": "BanG Dream! It's MyGO!!!!!",
-    "kind": "s1插曲",
-    "cover": "/covers/5.webp?v=09f64c1d2e2b",
-    "audio": "/audio/5.mp3"
+    "character": "",
+    "title": "ブルーバード（青鸟）",
+    "work": "火影忍者疾风传",
+    "kind": "OP",
+    "cover": "/covers/5.webp?v=796c34058f21",
+    "audio": "/audio/5-76bc33c0930a.mp3",
+    "originalTitle": "ブルーバード",
+    "aliases": [
+      "青鸟"
+    ]
+  },
+  {
+    "id": 6,
+    "character": "",
+    "title": "aLIEz",
+    "work": "ALDNOAH.ZERO",
+    "kind": "ED",
+    "cover": "/covers/6.webp?v=a998179988c8",
+    "audio": "/audio/6-5023d5e471a0.mp3",
+    "originalTitle": "aLIEz",
+    "aliases": []
+  },
+  {
+    "id": 7,
+    "character": "",
+    "title": "unravel",
+    "work": "东京食尸鬼",
+    "kind": "OP",
+    "cover": "/covers/7.webp?v=b00fbc2e7018",
+    "audio": "/audio/7-2564501cacfd.mp3",
+    "originalTitle": "unravel",
+    "aliases": []
+  },
+  {
+    "id": 8,
+    "character": "",
+    "title": "Life Is Like A Boat",
+    "work": "死神",
+    "kind": "ED",
+    "cover": "/covers/8.webp?v=64d36a44d7b9",
+    "audio": "/audio/8-30cef55fd618.mp3",
+    "originalTitle": "Life Is Like A Boat",
+    "aliases": []
+  },
+  {
+    "id": 9,
+    "character": "",
+    "title": "紅蓮華（红莲华）",
+    "work": "鬼灭之刃",
+    "kind": "OP",
+    "cover": "/covers/9.webp?v=7cf6c9146e20",
+    "audio": "/audio/9-22756ea07058.mp3",
+    "originalTitle": "紅蓮華",
+    "aliases": [
+      "红莲华"
+    ]
   },
   {
     "id": 10,
-    "character": "朝田诗乃",
-    "title": "IGNITE",
-    "work": "刀剑神域",
-    "kind": "s2 op1",
-    "cover": "/covers/10.webp?v=d80ec5cec6b9",
-    "audio": "/audio/10.mp3"
+    "character": "",
+    "title": "鳥の詩（鸟之诗）",
+    "work": "AIR",
+    "kind": "OP",
+    "cover": "/covers/10.webp?v=1a93bc45a38a",
+    "audio": "/audio/10-d9cc4a58ac9e.mp3",
+    "originalTitle": "鳥の詩",
+    "aliases": [
+      "鸟之诗"
+    ]
+  },
+  {
+    "id": 11,
+    "character": "",
+    "title": "怪獣（怪兽）",
+    "work": "关于地球的运动",
+    "kind": "OP",
+    "cover": "/covers/11.webp?v=ae250816d871",
+    "audio": "/audio/11-cb6d64da9a7c.mp3",
+    "originalTitle": "怪獣",
+    "aliases": [
+      "怪兽"
+    ]
+  },
+  {
+    "id": 12,
+    "character": "",
+    "title": "DADDY! DADDY! DO!",
+    "work": "辉夜大小姐想让我告白",
+    "kind": "ED",
+    "cover": "/covers/12.webp?v=c3b57dcb5062",
+    "audio": "/audio/12-1dae96a50acf.mp3",
+    "originalTitle": "DADDY! DADDY! DO!",
+    "aliases": []
+  },
+  {
+    "id": 13,
+    "character": "",
+    "title": "BOW AND ARROW",
+    "work": "舞冰的祈愿/金牌得主",
+    "kind": "OP",
+    "cover": "/covers/13.webp?v=e1fcab3c1dcd",
+    "audio": "/audio/13-af015555f6c2.mp3",
+    "originalTitle": "BOW AND ARROW",
+    "aliases": []
+  },
+  {
+    "id": 14,
+    "character": "",
+    "title": "花の塔（花之塔）",
+    "work": "莉可丽丝",
+    "kind": "ED",
+    "cover": "/covers/14.webp?v=1a8526d1582d",
+    "audio": "/audio/14-306885c5db13.mp3",
+    "originalTitle": "花の塔",
+    "aliases": [
+      "花之塔"
+    ]
+  },
+  {
+    "id": 15,
+    "character": "",
+    "title": "My Soul, Your Beats!",
+    "work": "Angel Beats",
+    "kind": "OP",
+    "cover": "/covers/15.webp?v=5818e2f2b314",
+    "audio": "/audio/15-a8601b52eb7b.mp3",
+    "originalTitle": "My Soul, Your Beats!",
+    "aliases": []
   },
   {
     "id": 16,
-    "character": "龙宫礼奈",
-    "title": "you",
-    "work": "寒蝉鸣泣之时",
-    "kind": "同人曲",
-    "cover": "/covers/16.webp?v=01f85b0f6ac9",
-    "audio": "/audio/16.mp3"
-  },
-  {
-    "id": 25,
-    "character": "神尾观铃",
-    "title": "鳥の詩",
-    "work": "AIR",
+    "character": "",
+    "title": "リテラチュア",
+    "work": "魔女之旅",
     "kind": "OP",
-    "cover": "/covers/25.webp?v=552eee624ee0",
-    "audio": "/audio/25.mp3"
+    "cover": "/covers/16.webp?v=06c4d802239a",
+    "audio": "/audio/16-ce8ae4238787.mp3",
+    "originalTitle": "リテラチュア",
+    "aliases": []
   },
   {
-    "id": 26,
-    "character": "古河渚",
-    "title": "時を刻む唄",
-    "work": "CLANNAD after story",
-    "kind": "OP",
-    "cover": "/covers/26.webp?v=76d5e7dc158e",
-    "audio": "/audio/26.mp3"
+    "id": 19,
+    "character": "",
+    "title": "だんご大家族（团子大家族）",
+    "work": "clannad",
+    "kind": "ED",
+    "cover": "/covers/19.webp?v=0a222abc6443",
+    "audio": "/audio/19-9ef6b8e50578.mp3",
+    "originalTitle": "だんご大家族",
+    "aliases": [
+      "团子大家族"
+    ]
   },
   {
-    "id": 28,
-    "character": "牧濑红莉栖",
+    "id": 20,
+    "character": "",
     "title": "Hacking to the Gate",
     "work": "命运石之门",
     "kind": "OP",
-    "cover": "/covers/28.webp?v=d38e871d0438",
-    "audio": "/audio/28.mp3"
+    "cover": "/covers/20.webp?v=548679e4f660",
+    "audio": "/audio/20-de460b6cb376.mp3",
+    "originalTitle": "Hacking to the Gate",
+    "aliases": []
+  },
+  {
+    "id": 21,
+    "character": "",
+    "title": "ペガサス幻想",
+    "work": "圣斗士星矢",
+    "kind": "OP",
+    "cover": "/covers/21.webp?v=aac273fcd435",
+    "audio": "/audio/21-2e1c6a2ae884.mp3",
+    "originalTitle": "ペガサス幻想",
+    "aliases": []
+  },
+  {
+    "id": 22,
+    "character": "",
+    "title": "Anytime Anywhere",
+    "work": "葬送的芙莉莲",
+    "kind": "OP",
+    "cover": "/covers/22.webp?v=732edcb179ed",
+    "audio": "/audio/22-20bd913394a5.mp3",
+    "originalTitle": "Anytime Anywhere",
+    "aliases": []
+  },
+  {
+    "id": 24,
+    "character": "",
+    "title": "Deja Vu（逮虾户）",
+    "work": "头文字D",
+    "kind": "IN",
+    "cover": "/covers/24.webp?v=ae0e5987cbd2",
+    "audio": "/audio/24-6c55d0abad1b.mp3",
+    "originalTitle": "Deja Vu",
+    "aliases": [
+      "逮虾户"
+    ]
+  },
+  {
+    "id": 25,
+    "character": "",
+    "title": "Avid",
+    "work": "86-不存在的战区",
+    "kind": "ED",
+    "cover": "/covers/25.webp?v=1036380c9232",
+    "audio": "/audio/25-8424c686294d.mp3",
+    "originalTitle": "Avid",
+    "aliases": []
+  },
+  {
+    "id": 27,
+    "character": "",
+    "title": "again",
+    "work": "钢之炼金术师FA",
+    "kind": "OP",
+    "cover": "/covers/27.webp?v=40e735a913bb",
+    "audio": "/audio/27-1d866ba8a4c3.mp3",
+    "originalTitle": "again",
+    "aliases": []
   },
   {
     "id": 29,
-    "character": "星野爱",
-    "title": "アイドル",
-    "work": "我推的孩子",
-    "kind": "s1OP",
-    "cover": "/covers/29.webp?v=d20c36cfe4b2",
-    "audio": "/audio/29.mp3"
+    "character": "",
+    "title": "星降る海",
+    "work": "超时空辉夜姬",
+    "kind": "in",
+    "cover": "/covers/29.webp?v=36e4c7e7f5dc",
+    "audio": "/audio/29-640ef7642298.mp3",
+    "originalTitle": "星降る海",
+    "aliases": []
   },
   {
     "id": 30,
-    "character": "高坂桐乃",
-    "title": "irony",
-    "work": "我的妹妹不可能这么可爱",
-    "kind": "s1OP",
-    "cover": "/covers/30.webp?v=77c75410c611",
-    "audio": "/audio/30.mp3"
+    "character": "",
+    "title": "かくしん的☆めたまるふぉ～ぜっ!",
+    "work": "干物妹小埋",
+    "kind": "OP1",
+    "cover": "/covers/30.webp?v=f9d04e5ff1d2",
+    "audio": "/audio/30-27573a6ace5b.mp3",
+    "originalTitle": "かくしん的☆めたまるふぉ～ぜっ!",
+    "aliases": []
   },
   {
-    "id": 32,
-    "character": "锦木千束&井之上泷奈",
-    "title": "花の塔",
-    "work": "莉可莉丝",
-    "kind": "ED",
-    "cover": "/covers/32.webp?v=e9a589cf37ca",
-    "audio": "/audio/32.mp3"
+    "id": 31,
+    "character": "",
+    "title": "もってけ！セーラーふく",
+    "work": "幸运星",
+    "kind": "OP",
+    "cover": "/covers/31.webp?v=c90ac8a7d544",
+    "audio": "/audio/31-6cd6ad786931.mp3",
+    "originalTitle": "もってけ！セーラーふく",
+    "aliases": []
   },
   {
-    "id": 34,
-    "character": "艾伦",
-    "title": "悪魔の子",
-    "work": "进击的巨人",
-    "kind": "最终季part2 ED",
-    "cover": "/covers/34.webp?v=48730b9f1026",
-    "audio": "/audio/34.mp3"
+    "id": 33,
+    "character": "",
+    "title": "ギターと孤独と蒼い惑星（吉他、孤独与蓝色星球）",
+    "work": "孤独摇滚",
+    "kind": "IN",
+    "cover": "/covers/33.webp?v=009c81057c94",
+    "audio": "/audio/33-5328b0495731.mp3",
+    "originalTitle": "ギターと孤独と蒼い惑星",
+    "aliases": [
+      "吉他、孤独与蓝色星球"
+    ]
   },
   {
     "id": 35,
-    "character": "芙莉莲",
-    "title": "anytime anywhere",
-    "work": "葬送的芙莉莲",
+    "character": "",
+    "title": "前前前世 (movie ver.)",
+    "work": "你的名字",
+    "kind": "IN",
+    "cover": "/covers/35.webp?v=34d8f70430a6",
+    "audio": "/audio/35-b58f964ba0a1.mp3",
+    "originalTitle": "前前前世 (movie ver.)",
+    "aliases": [
+      "前前前世"
+    ]
+  },
+  {
+    "id": 36,
+    "character": "",
+    "title": "フリージア（小苍兰/フリージア）",
+    "work": "机动战士高达·铁血的奥尔芬斯",
     "kind": "ED",
-    "cover": "/covers/35.webp?v=4be4d1409700",
-    "audio": "/audio/35.mp3"
+    "cover": "/covers/36.webp?v=798868a87267",
+    "audio": "/audio/36-aeea68f4a131.mp3",
+    "originalTitle": "フリージア",
+    "aliases": [
+      "小苍兰/フリージア"
+    ]
   },
   {
     "id": 39,
-    "character": "樱满集",
-    "title": "βίος",
-    "work": "罪恶王冠",
-    "kind": "插曲",
-    "cover": "/covers/39.webp?v=afc820592e0d",
-    "audio": "/audio/39.mp3"
+    "character": "",
+    "title": "One day",
+    "work": "海贼王",
+    "kind": "OP13",
+    "cover": "/covers/39.webp?v=9aa2bd955700",
+    "audio": "/audio/39-12514746f768.mp3",
+    "originalTitle": "One day",
+    "aliases": []
+  },
+  {
+    "id": 40,
+    "character": "",
+    "title": "KICK BACK",
+    "work": "电锯人",
+    "kind": "OP",
+    "cover": "/covers/40.webp?v=5c22db91f628",
+    "audio": "/audio/40-2a33b9cf2047.mp3",
+    "originalTitle": "KICK BACK",
+    "aliases": []
+  },
+  {
+    "id": 41,
+    "character": "",
+    "title": "to the beginning",
+    "work": "fate zero",
+    "kind": "OP1",
+    "cover": "/covers/41.webp?v=b99b01e4df1a",
+    "audio": "/audio/41-5476a1823076.mp3",
+    "originalTitle": "to the beginning",
+    "aliases": []
   },
   {
     "id": 43,
-    "character": "爱德华&阿尔冯斯",
-    "title": "again",
-    "work": "钢之炼金术师 FA",
-    "kind": "OP1",
-    "cover": "/covers/43.webp?v=268ebdd3c08c",
-    "audio": "/audio/43.mp3"
+    "character": "",
+    "title": "空の箱 (井芹仁菜、河原木桃香)（空之箱）",
+    "work": "gbc",
+    "kind": "IN",
+    "cover": "/covers/43.webp?v=0af457b870a9",
+    "audio": "/audio/43-cb98adf5c2d1.mp3",
+    "originalTitle": "空の箱 (井芹仁菜、河原木桃香)",
+    "aliases": [
+      "空之箱"
+    ]
+  },
+  {
+    "id": 44,
+    "character": "",
+    "title": "Let Me Hear",
+    "work": "寄生兽",
+    "kind": "OP",
+    "cover": "/covers/44.webp?v=805189d56446",
+    "audio": "/audio/44-0917936546a1.mp3",
+    "originalTitle": "Let Me Hear",
+    "aliases": []
+  },
+  {
+    "id": 45,
+    "character": "",
+    "title": "Don't say lazy [5人Ver.]",
+    "work": "轻音少女",
+    "kind": "ED",
+    "cover": "/covers/45.webp?v=7873bc3d222b",
+    "audio": "/audio/45-6279ae5ddb56.mp3",
+    "originalTitle": "Don't say lazy [5人Ver.]",
+    "aliases": [
+      "Don't say \"lazy\""
+    ]
   },
   {
     "id": 46,
-    "character": "阪本先生&博士&东云名乃",
-    "title": "ヒャダインのカカカタ☆カタオモイ-C",
-    "work": "日常",
+    "character": "",
+    "title": "ぼなぺてぃーと♡S（ぼなぺてぃーと♡S(S代表什么？)）",
+    "work": "调教咖啡厅",
     "kind": "OP",
-    "cover": "/covers/46.webp?v=fa1be35de587",
-    "audio": "/audio/46.mp3"
+    "cover": "/covers/46.webp?v=2abe19c629f2",
+    "audio": "/audio/46-c14ad808954a.mp3",
+    "originalTitle": "ぼなぺてぃーと♡S",
+    "aliases": [
+      "ぼなぺてぃーと♡S(S代表什么？)"
+    ]
   },
   {
     "id": 47,
-    "character": "本间芽衣子",
-    "title": "secret base～ 君がくれたもの",
-    "work": "未闻花名",
+    "character": "",
+    "title": "動く、動く",
+    "work": "少女终末旅行",
+    "kind": "IN",
+    "cover": "/covers/47.webp?v=c3bd84996f7f",
+    "audio": "/audio/47-8b019ade14d1.mp3",
+    "originalTitle": "動く、動く",
+    "aliases": []
+  },
+  {
+    "id": 48,
+    "character": "",
+    "title": "回レ！雪月花",
+    "work": "机巧少女不会受伤",
     "kind": "ED",
-    "cover": "/covers/47.webp?v=49f6d13027a1",
-    "audio": "/audio/47.mp3"
+    "cover": "/covers/48.webp?v=464d374be9f8",
+    "audio": "/audio/48-71db0a2b12b7.mp3",
+    "originalTitle": "回レ！雪月花",
+    "aliases": []
+  },
+  {
+    "id": 49,
+    "character": "",
+    "title": "βios",
+    "work": "罪恶王冠",
+    "kind": "ED",
+    "cover": "/covers/49.webp?v=7691db65d1c6",
+    "audio": "/audio/49-26e8992a6fdc.mp3",
+    "originalTitle": "βios",
+    "aliases": []
   },
   {
     "id": 50,
-    "character": "凉宫春日",
-    "title": "God knows...",
-    "work": "凉宫春日的忧郁",
-    "kind": "插曲",
-    "cover": "/covers/50.webp?v=5987b5f48b52",
-    "audio": "/audio/50.mp3"
+    "character": "",
+    "title": "ヒトリゴト",
+    "work": "工口漫画老师",
+    "kind": "OP",
+    "cover": "/covers/50.webp?v=8dfa08ca1e36",
+    "audio": "/audio/50-00d3d442bdf5.mp3",
+    "originalTitle": "ヒトリゴト",
+    "aliases": []
+  },
+  {
+    "id": 51,
+    "character": "",
+    "title": "打上花火",
+    "work": "升起的烟花，从下面看？还是从侧面看？",
+    "kind": "ED",
+    "cover": "/covers/51.webp?v=33383941c1b0",
+    "audio": "/audio/51-69cf3ccbfb2e.mp3",
+    "originalTitle": "打上花火",
+    "aliases": []
+  },
+  {
+    "id": 52,
+    "character": "",
+    "title": "春擬き",
+    "work": "我的青春恋爱物语果然有问题",
+    "kind": "OP",
+    "cover": "/covers/52.webp?v=992b3593207d",
+    "audio": "/audio/52-2af8d15b20ca.mp3",
+    "originalTitle": "春擬き",
+    "aliases": []
   },
   {
     "id": 53,
-    "character": "木之本樱",
-    "title": "Catch you catch me",
-    "work": "魔卡少女樱",
-    "kind": "OP1",
-    "cover": "/covers/53.webp?v=084d46d43898",
-    "audio": "/audio/53.mp3"
+    "character": "",
+    "title": "Scarborough Fair",
+    "work": "末日三问",
+    "kind": "IN",
+    "cover": "/covers/53.webp?v=82d83ec42a5b",
+    "audio": "/audio/53-1f083f45c33f.mp3",
+    "originalTitle": "Scarborough Fair",
+    "aliases": []
   },
   {
     "id": 54,
-    "character": "逢坂大河",
-    "title": "オレンジ",
-    "work": "龙与虎",
-    "kind": "ED2",
-    "cover": "/covers/54.webp?v=7653bc8736ef",
-    "audio": "/audio/54.mp3"
+    "character": "",
+    "title": "M♭",
+    "work": "路人女主的养成方法",
+    "kind": "CS",
+    "cover": "/covers/54.webp?v=f97912adb301",
+    "audio": "/audio/54-b7e38e4e54b0.mp3",
+    "originalTitle": "M♭",
+    "aliases": []
   },
   {
     "id": 55,
-    "character": "平泽唯&秋山澪&田中律&琴吹紬&中野梓",
-    "title": "ふわふわ時間",
-    "work": "轻音少女",
-    "kind": "插曲",
-    "cover": "/covers/55.webp?v=328cee7ebe5e",
-    "audio": "/audio/55.mp3"
+    "character": "",
+    "title": "ミスターフィクサー",
+    "work": "异度侵入",
+    "kind": "OP",
+    "cover": "/covers/55.webp?v=3fe1a89ada09",
+    "audio": "/audio/55-fdd002af4972.mp3",
+    "originalTitle": "ミスターフィクサー",
+    "aliases": []
   },
   {
-    "id": 57,
-    "character": "初号机",
-    "title": "残酷な天使のテーゼ",
-    "work": "新世纪福音战士",
-    "kind": "OP",
-    "cover": "/covers/57.webp?v=d89c2028cab0",
-    "audio": "/audio/57.mp3"
+    "id": 56,
+    "character": "",
+    "title": "Refrain",
+    "work": "恋如雨止",
+    "kind": "ED",
+    "cover": "/covers/56.webp?v=2734da897bcf",
+    "audio": "/audio/56-cb3c3780ba6a.mp3",
+    "originalTitle": "Refrain",
+    "aliases": []
   },
   {
     "id": 58,
-    "character": "奥尔加&三日月",
-    "title": "フリージア",
-    "work": "机动战士高达：铁血的奥尔芬斯",
-    "kind": "ed",
-    "cover": "/covers/58.webp?v=61fd3c798524",
-    "audio": "/audio/58.mp3"
+    "character": "",
+    "title": "アイドル（偶像）",
+    "work": "我推的孩子",
+    "kind": "OP",
+    "cover": "/covers/58.webp?v=24557a32d913",
+    "audio": "/audio/58-98d1a5d7ef4a.mp3",
+    "originalTitle": "アイドル",
+    "aliases": [
+      "偶像"
+    ]
   },
   {
-    "id": 60,
-    "character": "有马公生&宫园薰",
-    "title": "光るなら",
-    "work": "四月是你的谎言",
-    "kind": "op1",
-    "cover": "/covers/60.webp?v=50214140a6db",
-    "audio": "/audio/60.mp3"
+    "id": 59,
+    "character": "",
+    "title": "熱き決闘者たち",
+    "work": "游戏王决斗怪兽",
+    "kind": "IN",
+    "cover": "/covers/59.webp?v=cc1de7d2677b",
+    "audio": "/audio/59-89b462dab3db.mp3",
+    "originalTitle": "熱き決闘者たち",
+    "aliases": []
+  },
+  {
+    "id": 61,
+    "character": "",
+    "title": "sweets parade",
+    "work": "妖狐X仆SS",
+    "kind": "ED",
+    "cover": "/covers/61.webp?v=b77a65a23e89",
+    "audio": "/audio/61-32185defb58e.mp3",
+    "originalTitle": "sweets parade",
+    "aliases": []
+  },
+  {
+    "id": 62,
+    "character": "",
+    "title": "白金ディスコ",
+    "work": "伪物语",
+    "kind": "OP",
+    "cover": "/covers/62.webp?v=5c157372b5b5",
+    "audio": "/audio/62-71829e701483.mp3",
+    "originalTitle": "白金ディスコ",
+    "aliases": []
+  },
+  {
+    "id": 63,
+    "character": "",
+    "title": "残酷な天使のテーゼ",
+    "work": "EVA",
+    "kind": "IN",
+    "cover": "/covers/63.webp?v=3abbab98e6b9",
+    "audio": "/audio/63-5ca4c088ac3f.mp3",
+    "originalTitle": "残酷な天使のテーゼ",
+    "aliases": []
   },
   {
     "id": 64,
-    "character": "露西",
-    "title": "I really want to stay at your house",
-    "work": "赛博朋克2077：边缘行者",
-    "kind": "第10插曲",
-    "cover": "/covers/64.webp?v=6b65ae0f4a63",
-    "audio": "/audio/64.mp3"
+    "character": "",
+    "title": "紅蓮の弓矢",
+    "work": "进击的巨人",
+    "kind": "OP",
+    "cover": "/covers/64.webp?v=4264d23c656c",
+    "audio": "/audio/64-e53979dfdc47.mp3",
+    "originalTitle": "紅蓮の弓矢",
+    "aliases": []
+  },
+  {
+    "id": 65,
+    "character": "",
+    "title": "ninelie",
+    "work": "甲铁城的卡巴内瑞",
+    "kind": "ED",
+    "cover": "/covers/65.webp?v=86a6e8d7ae11",
+    "audio": "/audio/65-1e29513c9daf.mp3",
+    "originalTitle": "ninelie",
+    "aliases": []
   },
   {
     "id": 66,
-    "character": "坂田银时",
-    "title": "サムライハート",
-    "work": "银魂",
+    "character": "",
+    "title": "crossing field",
+    "work": "刀剑神域",
     "kind": "OP",
-    "cover": "/covers/66.webp?v=a1846a3ba062",
-    "audio": "/audio/66.mp3"
+    "cover": "/covers/66.webp?v=2397b50b22ff",
+    "audio": "/audio/66-1914342e8511.mp3",
+    "originalTitle": "crossing field",
+    "aliases": []
   },
   {
     "id": 67,
-    "character": "夏目贵志",
-    "title": "夏夕空",
+    "character": "",
+    "title": "サムライハート(Some Like It Hot!!)",
+    "work": "银魂",
+    "kind": "OP",
+    "cover": "/covers/67.webp?v=2176e6dafb7c",
+    "audio": "/audio/67-54b989433aa8.mp3",
+    "originalTitle": "サムライハート(Some Like It Hot!!)",
+    "aliases": [
+      "サムライハート"
+    ]
+  },
+  {
+    "id": 68,
+    "character": "",
+    "title": "remember",
     "work": "夏目友人帐",
-    "kind": "s1ED",
-    "cover": "/covers/67.webp?v=b592c6973890",
-    "audio": "/audio/67.mp3"
+    "kind": "IN",
+    "cover": "/covers/68.webp?v=c17b43ae80ea",
+    "audio": "/audio/68-93ac3b39cfa4.mp3",
+    "originalTitle": "remember",
+    "aliases": []
   },
   {
     "id": 69,
-    "character": "佐仓千代",
-    "title": "君じゃなきゃダメみたい",
-    "work": "月刊少女野崎君",
+    "character": "",
+    "title": "めざせポケモンマスター",
+    "work": "宝可梦",
     "kind": "OP",
-    "cover": "/covers/69.webp?v=337ae142b2cb",
-    "audio": "/audio/69.mp3"
+    "cover": "/covers/69.webp?v=33be01f8f9f7",
+    "audio": "/audio/69-1f717fc5534a.mp3",
+    "originalTitle": "めざせポケモンマスター",
+    "aliases": []
   },
   {
     "id": 70,
-    "character": "奈亚子",
-    "title": "太陽曰く燃えよカオス",
-    "work": "潜行吧奈亚子",
-    "kind": "s1OP",
-    "cover": "/covers/70.webp?v=24db2c73f23f",
-    "audio": "/audio/70.mp3"
+    "character": "",
+    "title": "AIZO",
+    "work": "咒术回战",
+    "kind": "OP",
+    "cover": "/covers/70.webp?v=01d4efb6fbb6",
+    "audio": "/audio/70-ed071c284de5.mp3",
+    "originalTitle": "AIZO",
+    "aliases": []
   },
   {
-    "id": 74,
-    "character": "哈萨维",
-    "title": "閃光",
-    "work": "机动战士高达：闪光的哈萨维",
-    "kind": "主题曲",
-    "cover": "/covers/74.webp?v=6eb62d182c2f",
-    "audio": "/audio/74.mp3"
+    "id": 71,
+    "character": "",
+    "title": "コネクト",
+    "work": "魔法少女小圆",
+    "kind": "OP",
+    "cover": "/covers/71.webp?v=d6ad4bb47961",
+    "audio": "/audio/71-4531509fbff2.mp3",
+    "originalTitle": "コネクト",
+    "aliases": []
+  },
+  {
+    "id": 72,
+    "character": "",
+    "title": "ドラマチックマーケットライド",
+    "work": "玉子市场",
+    "kind": "",
+    "cover": "/covers/72.webp?v=6abd9e22f3c8",
+    "audio": "/audio/72-c6e58cad0636.mp3",
+    "originalTitle": "ドラマチックマーケットライド",
+    "aliases": []
+  },
+  {
+    "id": 73,
+    "character": "",
+    "title": "STYX HELIX",
+    "work": "Re从零开始的异世界生活",
+    "kind": "ED",
+    "cover": "/covers/73.webp?v=ab4777cd8aea",
+    "audio": "/audio/73-c3cc4f161d44.mp3",
+    "originalTitle": "STYX HELIX",
+    "aliases": []
+  },
+  {
+    "id": 75,
+    "character": "",
+    "title": "fantastic dreamer",
+    "work": "为美好的世界献上祝福",
+    "kind": "",
+    "cover": "/covers/75.webp?v=58b3546b6f6b",
+    "audio": "/audio/75-4ff61927ae4b.mp3",
+    "originalTitle": "fantastic dreamer",
+    "aliases": []
+  },
+  {
+    "id": 76,
+    "character": "",
+    "title": "ドラえもんのうた",
+    "work": "哆啦A梦",
+    "kind": "OP",
+    "cover": "/covers/76.webp?v=4f9ae400e183",
+    "audio": "/audio/76-07612d535132.mp3",
+    "originalTitle": "ドラえもんのうた",
+    "aliases": []
+  },
+  {
+    "id": 78,
+    "character": "",
+    "title": "canzoni preferite（黑帮摇）",
+    "work": "JOJO",
+    "kind": "OP(第一季)",
+    "cover": "/covers/78.webp?v=7eaa05cda496",
+    "audio": "/audio/78-e826608dfa21.mp3",
+    "originalTitle": "canzoni preferite",
+    "aliases": [
+      "黑帮摇"
+    ]
+  },
+  {
+    "id": 79,
+    "character": "",
+    "title": "「名探偵コナン」~メインテーマ",
+    "work": "名侦探柯南",
+    "kind": "IN",
+    "cover": "/covers/79.webp?v=1dc9dd3cbccf",
+    "audio": "/audio/79-04a6773f6d09.mp3",
+    "originalTitle": "「名探偵コナン」~メインテーマ",
+    "aliases": []
   },
   {
     "id": 80,
-    "character": "电次",
-    "title": "KICK BACK",
-    "work": "电锯人",
-    "kind": "op",
-    "cover": "/covers/80.webp?v=508afc1e646d",
-    "audio": "/audio/80.mp3"
+    "character": "",
+    "title": "Can Do",
+    "work": "黑子的篮球",
+    "kind": "OP",
+    "cover": "/covers/80.webp?v=af7b26146c06",
+    "audio": "/audio/80-d5d102347083.mp3",
+    "originalTitle": "Can Do",
+    "aliases": []
   },
   {
     "id": 81,
-    "character": "御坂美琴",
-    "title": "ONLY MY RAILGUN",
-    "work": "某科学的超电磁炮",
-    "kind": "S1OP",
-    "cover": "/covers/81.webp?v=86c8eabc85df",
-    "audio": "/audio/81.mp3"
+    "character": "",
+    "title": "God knows",
+    "work": "凉宫春日",
+    "kind": "IN",
+    "cover": "/covers/81.webp?v=e934272d0d07",
+    "audio": "/audio/81-5615861a1d4c.mp3",
+    "originalTitle": "God knows",
+    "aliases": []
   },
   {
-    "id": 82,
-    "character": "孙悟空（卡卡罗特）",
-    "title": "CHA-LA HEAD CHA-LA",
-    "work": "龙珠Z",
-    "kind": "op",
-    "cover": "/covers/82.webp?v=066e3bf52772",
-    "audio": "/audio/82.mp3"
+    "id": 83,
+    "character": "",
+    "title": "なんもねえ",
+    "work": "尼古猫猫",
+    "kind": "OP",
+    "cover": "/covers/83.webp?v=06448778b42e",
+    "audio": "/audio/83-a778764fd29a.mp3",
+    "originalTitle": "なんもねえ",
+    "aliases": []
   },
   {
     "id": 85,
-    "character": "巴鲁&希达",
-    "title": "君をのせて",
-    "work": "天空之城",
-    "kind": "ed",
-    "cover": "/covers/85.webp?v=f7a2a7150f25",
-    "audio": "/audio/85.mp3"
+    "character": "",
+    "title": "平行線（平行线）",
+    "work": "人渣的本愿",
+    "kind": "ED",
+    "cover": "/covers/85.webp?v=248507426efd",
+    "audio": "/audio/85-3b083e40ce97.mp3",
+    "originalTitle": "平行線",
+    "aliases": [
+      "平行线"
+    ]
   },
   {
     "id": 86,
-    "character": "诸葛孔明&月见英子",
-    "title": "チキチキバンバン",
-    "work": "派对咖孔明",
-    "kind": "op",
-    "cover": "/covers/86.webp?v=f92343738bd0",
-    "audio": "/audio/86.mp3"
+    "character": "",
+    "title": "喜劇",
+    "work": "间谍过家家",
+    "kind": "ED",
+    "cover": "/covers/86.webp?v=5d36c3f9975c",
+    "audio": "/audio/86-c427052be005.mp3",
+    "originalTitle": "喜劇",
+    "aliases": []
   },
   {
-    "id": 88,
-    "character": "鲁鲁修V布里塔尼亚",
-    "title": "COLORS",
-    "work": "反叛的鲁鲁修",
-    "kind": "s1OP1",
-    "cover": "/covers/88.webp?v=cf06c6602ba2",
-    "audio": "/audio/88.mp3"
+    "id": 87,
+    "character": "",
+    "title": "Good Morning World!",
+    "work": "石纪元",
+    "kind": "OP",
+    "cover": "/covers/87.webp?v=2c7827b1643d",
+    "audio": "/audio/87-936ecfb0e247.mp3",
+    "originalTitle": "Good Morning World!",
+    "aliases": []
+  },
+  {
+    "id": 89,
+    "character": "",
+    "title": "うちゅうのふしぎ",
+    "work": "梦限大",
+    "kind": "IN",
+    "cover": "/covers/89.webp?v=b71c39001203",
+    "audio": "/audio/89-0677cd100bd3.mp3",
+    "originalTitle": "うちゅうのふしぎ",
+    "aliases": []
+  },
+  {
+    "id": 92,
+    "character": "",
+    "title": "Shiny tale",
+    "work": "男子高中生的日常",
+    "kind": "OP",
+    "cover": "/covers/92.webp?v=fa6c25940275",
+    "audio": "/audio/92-0bbedbbe86e1.mp3",
+    "originalTitle": "Shiny tale",
+    "aliases": []
+  },
+  {
+    "id": 93,
+    "character": "",
+    "title": "届かない恋",
+    "work": "白色相簿2",
+    "kind": "OP",
+    "cover": "/covers/93.webp?v=c6cff1992a74",
+    "audio": "/audio/93-c79cd0751ba7.mp3",
+    "originalTitle": "届かない恋",
+    "aliases": []
   },
   {
     "id": 94,
-    "character": "炭治郎&祢豆子",
-    "title": "红莲华",
-    "work": "鬼灭之刃",
-    "kind": "s1op",
-    "cover": "/covers/94.webp?v=281c472ae05f",
-    "audio": "/audio/94.mp3"
+    "character": "",
+    "title": "つよがるガール",
+    "work": "败犬女主太多了",
+    "kind": "OP",
+    "cover": "/covers/94.webp?v=2dee05ab8076",
+    "audio": "/audio/94-ba7748805f2a.mp3",
+    "originalTitle": "つよがるガール",
+    "aliases": []
   },
   {
-    "id": 97,
-    "character": "远坂凛",
-    "title": "brave shine",
-    "work": "Fate/stay night [Unlimited Blade Works]",
-    "kind": "s1op",
-    "cover": "/covers/97.webp?v=500327d6b36a",
-    "audio": "/audio/97.mp3"
+    "id": 95,
+    "character": "",
+    "title": "シカ色デイズ",
+    "work": "鹿乃子乃子虎视眈眈",
+    "kind": "OP",
+    "cover": "/covers/95.webp?v=584b2e65b26e",
+    "audio": "/audio/95-af87f5ab23cd.mp3",
+    "originalTitle": "シカ色デイズ",
+    "aliases": []
+  },
+  {
+    "id": 96,
+    "character": "",
+    "title": "secret base ~君がくれたもの~ (10 years after Ver.)",
+    "work": "未闻花名",
+    "kind": "ED",
+    "cover": "/covers/96.webp?v=df55a55009b1",
+    "audio": "/audio/96-24511674309d.mp3",
+    "originalTitle": "secret base ~君がくれたもの~ (10 years after Ver.)",
+    "aliases": [
+      "secret base～君がくれたもの～"
+    ]
+  },
+  {
+    "id": 98,
+    "character": "",
+    "title": "君をのせて（伴随着你(天空之城？））",
+    "work": "天空之城",
+    "kind": "ED",
+    "cover": "/covers/98.webp?v=6fe3f76d3ded",
+    "audio": "/audio/98-5349a3dda865.mp3",
+    "originalTitle": "君をのせて",
+    "aliases": [
+      "伴随着你(天空之城？）"
+    ]
   },
   {
     "id": 101,
-    "character": "雷格西",
-    "title": "怪物",
-    "work": "BEASTARS",
-    "kind": "s2op",
-    "cover": "/covers/101.webp?v=65aa3d09ba8b",
-    "audio": "/audio/101.mp3"
+    "character": "",
+    "title": "You (Vocal Version)",
+    "work": "寒蝉鸣泣之时",
+    "kind": "IN",
+    "cover": "/covers/101.webp?v=dec0479b7be1",
+    "audio": "/audio/101-97c2a004183e.mp3",
+    "originalTitle": "You (Vocal Version)",
+    "aliases": [
+      "You"
+    ]
   },
   {
     "id": 102,
-    "character": "结束乐队",
-    "title": "吉他与孤独与蓝色星球",
-    "work": "孤独摇滚",
-    "kind": "插曲",
-    "cover": "/covers/102.webp?v=0b7b1f333092",
-    "audio": "/audio/102.mp3"
+    "character": "",
+    "title": "世界が終るまでは···",
+    "work": "灌篮高手",
+    "kind": "ED",
+    "cover": "/covers/102.webp?v=9f1eafaf0be9",
+    "audio": "/audio/102-d2aa9d11a4bd.mp3",
+    "originalTitle": "世界が終るまでは···",
+    "aliases": []
   },
   {
-    "id": 106,
-    "character": "斯莱塔·墨丘利",
-    "title": "祝福",
-    "work": "机动战士高达 水星的魔女",
-    "kind": "op1",
-    "cover": "/covers/106.webp?v=cd37b41c1f9d",
-    "audio": "/audio/106.mp3"
+    "id": 103,
+    "character": "",
+    "title": "光るなら",
+    "work": "四月是你的谎言",
+    "kind": "OP",
+    "cover": "/covers/103.webp?v=789004760803",
+    "audio": "/audio/103-27cb2a180f10.mp3",
+    "originalTitle": "光るなら",
+    "aliases": []
   },
   {
-    "id": 111,
-    "character": "狡啮慎也&槙岛圣护",
-    "title": "名前のない怪物",
-    "work": "心理测量者",
-    "kind": "s1ed",
-    "cover": "/covers/111.webp?v=3d6dbb1b6ecb",
-    "audio": "/audio/111.mp3"
+    "id": 104,
+    "character": "",
+    "title": "One more time, One more chance",
+    "work": "秒速五厘米",
+    "kind": "ED",
+    "cover": "/covers/104.webp?v=10d0cec4a256",
+    "audio": "/audio/104-6eabc0c8c43b.mp3",
+    "originalTitle": "One more time, One more chance",
+    "aliases": []
+  },
+  {
+    "id": 109,
+    "character": "",
+    "title": "芽吹くとき",
+    "work": "上伊那牡丹，酒醉身姿如百合般",
+    "kind": "OP",
+    "cover": "/covers/109.webp?v=d01d8998a335",
+    "audio": "/audio/109-54c60c104e86.mp3",
+    "originalTitle": "芽吹くとき",
+    "aliases": []
+  },
+  {
+    "id": 110,
+    "character": "",
+    "title": "skirt",
+    "work": "末日后酒店",
+    "kind": "OP",
+    "cover": "/covers/110.webp?v=2b1e03c5f89f",
+    "audio": "/audio/110-caebcbb4f35d.mp3",
+    "originalTitle": "skirt",
+    "aliases": []
+  },
+  {
+    "id": 112,
+    "character": "",
+    "title": "星",
+    "work": "穹庐下的魔女",
+    "kind": "OP",
+    "cover": "/covers/112.webp?v=49a7a9b52833",
+    "audio": "/audio/112-1e49ff8c160b.mp3",
+    "originalTitle": "星",
+    "aliases": []
   },
   {
     "id": 113,
-    "character": "「　」",
-    "title": "This game",
-    "work": "游戏人生",
-    "kind": "op",
-    "cover": "/covers/113.webp?v=df8b637e407f",
-    "audio": "/audio/113.mp3"
+    "character": "",
+    "title": "色香水",
+    "work": "堀与宫村",
+    "kind": "OP(第一季)",
+    "cover": "/covers/113.webp?v=f9b66c9837e5",
+    "audio": "/audio/113-ed2acbe534b7.mp3",
+    "originalTitle": "色香水",
+    "aliases": []
   },
   {
     "id": 114,
-    "character": "立花泷&宫水三叶",
-    "title": "前前前世",
-    "work": "你的名字",
-    "kind": "主题曲",
-    "cover": "/covers/114.webp?v=eaff69b3f8d6",
-    "audio": "/audio/114.mp3"
+    "character": "",
+    "title": "i do",
+    "work": "攻壳机动队SAC",
+    "kind": "IN",
+    "cover": "/covers/114.webp?v=5e96433c4011",
+    "audio": "/audio/114-c23a83e68679.mp3",
+    "originalTitle": "i do",
+    "aliases": []
   },
   {
     "id": 115,
-    "character": "八神太一＆亚古兽",
-    "title": "Butter-fly",
-    "work": "数码宝贝",
-    "kind": "op",
-    "cover": "/covers/115.webp?v=8cc835792bb9",
-    "audio": "/audio/115.mp3"
+    "character": "",
+    "title": "暁の車",
+    "work": "机动战士高达 SEED",
+    "kind": "IN",
+    "cover": "/covers/115.webp?v=e50ffecaca1b",
+    "audio": "/audio/115-5afff7c14602.mp3",
+    "originalTitle": "暁の車",
+    "aliases": []
+  },
+  {
+    "id": 116,
+    "character": "",
+    "title": "oblivious",
+    "work": "空之境界",
+    "kind": "ED",
+    "cover": "/covers/116.webp?v=5e86ab136ae1",
+    "audio": "/audio/116-ab951d4e1b8f.mp3",
+    "originalTitle": "oblivious",
+    "aliases": []
   },
   {
     "id": 117,
-    "character": "白银御行&四宫辉夜",
-    "title": "ラブ・ドラマティック",
-    "work": "辉夜大小姐想让我告白",
-    "kind": "op1",
-    "cover": "/covers/117.webp?v=26681e75dad1",
-    "audio": "/audio/117.mp3"
+    "character": "",
+    "title": "旅の途中",
+    "work": "狼与香辛料",
+    "kind": "OP",
+    "cover": "/covers/117.webp?v=78e82e2f0bda",
+    "audio": "/audio/117-451c78abd483.mp3",
+    "originalTitle": "旅の途中",
+    "aliases": []
   },
   {
-    "id": 123,
-    "character": "莱昂纳多·沃奇（雷欧）等莱布拉成员",
-    "title": "シュガーソングとビターステップ",
-    "work": "血界战线",
-    "kind": "ed1",
-    "cover": "/covers/123.webp?v=056de5380cdd",
-    "audio": "/audio/123.mp3"
+    "id": 118,
+    "character": "",
+    "title": "Los! Los! Los!",
+    "work": "幼女战记",
+    "kind": "ED(第一季)",
+    "cover": "/covers/118.webp?v=0ba177d31b7d",
+    "audio": "/audio/118-88897294b0ea.mp3",
+    "originalTitle": "Los! Los! Los!",
+    "aliases": []
+  },
+  {
+    "id": 119,
+    "character": "",
+    "title": "いけないボーダーライン",
+    "work": "超时空要塞Δ",
+    "kind": "IN",
+    "cover": "/covers/119.webp?v=64bce60b681d",
+    "audio": "/audio/119-b595c25d1aa8.mp3",
+    "originalTitle": "いけないボーダーライン",
+    "aliases": []
+  },
+  {
+    "id": 120,
+    "character": "",
+    "title": "壱雫空",
+    "work": "Mygo！！！！！",
+    "kind": "IN",
+    "cover": "/covers/120.webp?v=cf2a0f7143f0",
+    "audio": "/audio/120-59ec3e75aa50.mp3",
+    "originalTitle": "壱雫空",
+    "aliases": []
+  },
+  {
+    "id": 121,
+    "character": "",
+    "title": "悲しみの向こうへ",
+    "work": "日在校园",
+    "kind": "ED",
+    "cover": "/covers/121.webp?v=425bc5e8756a",
+    "audio": "/audio/121-bb858f421e21.mp3",
+    "originalTitle": "悲しみの向こうへ",
+    "aliases": []
+  },
+  {
+    "id": 122,
+    "character": "",
+    "title": "君が夢を連れてきた",
+    "work": "樱花庄的宠物女孩",
+    "kind": "OP",
+    "cover": "/covers/122.webp?v=cf9bfd948811",
+    "audio": "/audio/122-4dce57bf6dfa.mp3",
+    "originalTitle": "君が夢を連れてきた",
+    "aliases": []
+  },
+  {
+    "id": 125,
+    "character": "",
+    "title": "the WORLD",
+    "work": "死亡笔记",
+    "kind": "OP",
+    "cover": "/covers/125.webp?v=93b479cb246c",
+    "audio": "/audio/125-f91fd03eea88.mp3",
+    "originalTitle": "the WORLD",
+    "aliases": []
   },
   {
     "id": 129,
-    "character": "立华奏",
-    "title": "My Soul, Your Beats!",
-    "work": "Angel Beats!",
-    "kind": "op",
-    "cover": "/covers/129.webp?v=69a3355f3a96",
-    "audio": "/audio/129.mp3"
+    "character": "",
+    "title": "Fly Away",
+    "work": "吊带袜天使",
+    "kind": "IN",
+    "cover": "/covers/129.webp?v=b2b9f5ceaec9",
+    "audio": "/audio/129-e99b5770a793.mp3",
+    "originalTitle": "Fly Away",
+    "aliases": []
   },
   {
-    "id": 133,
-    "character": "圆焰沙杏麻",
-    "title": "コネクト",
-    "work": "魔法少女小圆",
-    "kind": "op",
-    "cover": "/covers/133.webp?v=de68843b612e",
-    "audio": "/audio/133.mp3"
+    "id": 130,
+    "character": "",
+    "title": "COLORS",
+    "work": "反叛的鲁鲁修",
+    "kind": "OP",
+    "cover": "/covers/130.webp?v=0a8e9e8248ff",
+    "audio": "/audio/130-2f9fc784d01c.mp3",
+    "originalTitle": "COLORS",
+    "aliases": []
+  },
+  {
+    "id": 131,
+    "character": "",
+    "title": "Deep in Abyss",
+    "work": "来自深渊",
+    "kind": "OP",
+    "cover": "/covers/131.webp?v=dd9a86fbfe88",
+    "audio": "/audio/131-951c24fadb7f.mp3",
+    "originalTitle": "Deep in Abyss",
+    "aliases": []
   },
   {
     "id": 134,
-    "character": "阿良良木月火",
-    "title": "白金disco",
-    "work": "伪物语",
-    "kind": "ed",
-    "cover": "/covers/134.webp?v=a6040ad41ad8",
-    "audio": "/audio/134.mp3"
+    "character": "",
+    "title": "Duvet",
+    "work": "Lain",
+    "kind": "OP",
+    "cover": "/covers/134.webp?v=3df00d8195f1",
+    "audio": "/audio/134-265e32e0a31e.mp3",
+    "originalTitle": "Duvet",
+    "aliases": []
   },
   {
     "id": 136,
-    "character": "土间埋",
-    "title": "かくしん的☆めたまるふぉ～ぜっ!",
-    "work": "干物妹小埋",
-    "kind": "op",
-    "cover": "/covers/136.webp?v=c5ecb804f286",
-    "audio": "/audio/136.mp3"
+    "character": "",
+    "title": "「僕は...」",
+    "work": "我心里危险的东西",
+    "kind": "OP",
+    "cover": "/covers/136.webp?v=e29cb06f63a0",
+    "audio": "/audio/136-5472e5557462.mp3",
+    "originalTitle": "「僕は...」",
+    "aliases": []
+  },
+  {
+    "id": 137,
+    "character": "",
+    "title": "Sincerely",
+    "work": "紫罗兰永恒花园",
+    "kind": "OP",
+    "cover": "/covers/137.webp?v=91d299f2c994",
+    "audio": "/audio/137-def64bcbafd0.mp3",
+    "originalTitle": "Sincerely",
+    "aliases": []
+  },
+  {
+    "id": 138,
+    "character": "",
+    "title": "オトノケ - Otonoke",
+    "work": "胆大党",
+    "kind": "OP",
+    "cover": "/covers/138.webp?v=c06aeaab85cb",
+    "audio": "/audio/138-3d77c0e52ebb.mp3",
+    "originalTitle": "オトノケ - Otonoke",
+    "aliases": [
+      "オトノケ"
+    ]
+  },
+  {
+    "id": 140,
+    "character": "",
+    "title": "逆さまの蝶",
+    "work": "地狱少女",
+    "kind": "",
+    "cover": "/covers/140.webp?v=b77751d4b71f",
+    "audio": "/audio/140-cb41d0fdc462.mp3",
+    "originalTitle": "逆さまの蝶",
+    "aliases": []
+  },
+  {
+    "id": 141,
+    "character": "",
+    "title": "空色デイズ",
+    "work": "天元突破 红莲螺岩",
+    "kind": "OP",
+    "cover": "/covers/141.webp?v=66587bbb1c76",
+    "audio": "/audio/141-b60b9bfcadbf.mp3",
+    "originalTitle": "空色デイズ",
+    "aliases": []
   },
   {
     "id": 142,
-    "character": "薇尔莉特",
-    "title": "Sincerely",
-    "work": "紫罗兰永恒花园",
-    "kind": "ed1",
-    "cover": "/covers/142.webp?v=2628aad5f3d9",
-    "audio": "/audio/142.mp3"
+    "character": "",
+    "title": "spiral",
+    "work": "无职转生",
+    "kind": "OP",
+    "cover": "/covers/142.webp?v=55431c39e5dc",
+    "audio": "/audio/142-92d08093a818.mp3",
+    "originalTitle": "spiral",
+    "aliases": []
+  },
+  {
+    "id": 144,
+    "character": "",
+    "title": "愛にできることはまだあるかい",
+    "work": "天气之子",
+    "kind": "OP",
+    "cover": "/covers/144.webp?v=2fad4bb65b61",
+    "audio": "/audio/144-3d9cb244f9f5.mp3",
+    "originalTitle": "愛にできることはまだあるかい",
+    "aliases": []
+  },
+  {
+    "id": 145,
+    "character": "",
+    "title": "Bling-Bang-Bang-Born",
+    "work": "物理魔法使马修",
+    "kind": "OP",
+    "cover": "/covers/145.webp?v=697fa046e21b",
+    "audio": "/audio/145-1f0df1d08ec7.mp3",
+    "originalTitle": "Bling-Bang-Bang-Born",
+    "aliases": []
+  },
+  {
+    "id": 146,
+    "character": "",
+    "title": "堕天",
+    "work": "彻夜之歌",
+    "kind": "ED",
+    "cover": "/covers/146.webp?v=f4cb572e5421",
+    "audio": "/audio/146-73f6a420a926.mp3",
+    "originalTitle": "堕天",
+    "aliases": []
+  },
+  {
+    "id": 147,
+    "character": "",
+    "title": "wi(l)d-screen baroque",
+    "work": "少女歌剧",
+    "kind": "IN",
+    "cover": "/covers/147.webp?v=c515d7694f56",
+    "audio": "/audio/147-a2923e9a91e7.mp3",
+    "originalTitle": "wi(l)d-screen baroque",
+    "aliases": []
+  },
+  {
+    "id": 149,
+    "character": "",
+    "title": "Zzz",
+    "work": "日常",
+    "kind": "ED",
+    "cover": "/covers/149.webp?v=6529bf5c0616",
+    "audio": "/audio/149-dd0d0da9fc08.mp3",
+    "originalTitle": "Zzz",
+    "aliases": []
+  },
+  {
+    "id": 150,
+    "character": "",
+    "title": "徒花ネクロマンシー",
+    "work": "佐贺偶像是传奇",
+    "kind": "IN",
+    "cover": "/covers/150.webp?v=bec1a4b2feae",
+    "audio": "/audio/150-1aad90be3164.mp3",
+    "originalTitle": "徒花ネクロマンシー",
+    "aliases": []
   },
   {
     "id": 151,
-    "character": "柯南",
-    "title": "转动命运之轮",
-    "work": "名侦探柯南",
-    "kind": "op",
-    "cover": "/covers/151.webp?v=8b6e97347b8b",
-    "audio": "/audio/151.mp3"
+    "character": "",
+    "title": "irony",
+    "work": "俺妹",
+    "kind": "OP",
+    "cover": "/covers/151.webp?v=00a2677974f4",
+    "audio": "/audio/151-51f2b5201af7.mp3",
+    "originalTitle": "irony",
+    "aliases": []
   },
   {
-    "id": 156,
-    "character": "夜夜",
-    "title": "回转吧雪月花",
-    "work": "机巧少女不会受伤",
-    "kind": "ed",
-    "cover": "/covers/156.webp?v=9f6c11e88562",
-    "audio": "/audio/156.mp3"
+    "id": 153,
+    "character": "",
+    "title": "色は匂へど 散りぬるを (Full Version)",
+    "work": "东方幻想万华镜",
+    "kind": "OP",
+    "cover": "/covers/153.webp?v=8c0539e3329c",
+    "audio": "/audio/153-14edb04743a1.mp3",
+    "originalTitle": "色は匂へど 散りぬるを (Full Version)",
+    "aliases": []
+  },
+  {
+    "id": 155,
+    "character": "",
+    "title": "I Really Want to Stay at Your House",
+    "work": "赛博朋克：边缘行者",
+    "kind": "IN",
+    "cover": "/covers/155.webp?v=4175fae9174d",
+    "audio": "/audio/155-28e027f0e579.mp3",
+    "originalTitle": "I Really Want to Stay at Your House",
+    "aliases": []
+  },
+  {
+    "id": 158,
+    "character": "",
+    "title": "アイデン貞貞メルトダウン",
+    "work": "别当欧尼酱了",
+    "kind": "OP",
+    "cover": "/covers/158.webp?v=4433232cfa3e",
+    "audio": "/audio/158-ba2ad1a4afa8.mp3",
+    "originalTitle": "アイデン貞貞メルトダウン",
+    "aliases": []
+  },
+  {
+    "id": 160,
+    "character": "",
+    "title": "Grand Blue",
+    "work": "碧蓝之海",
+    "kind": "OP",
+    "cover": "/covers/160.webp?v=7cc92a970014",
+    "audio": "/audio/160-3333d4d00657.mp3",
+    "originalTitle": "Grand Blue",
+    "aliases": []
+  },
+  {
+    "id": 162,
+    "character": "",
+    "title": "THE HERO !! ～怒れる拳に火をつけろ～",
+    "work": "一拳超人",
+    "kind": "",
+    "cover": "/covers/162.webp?v=695202bafc49",
+    "audio": "/audio/162-e313390b83e3.mp3",
+    "originalTitle": "THE HERO !! ～怒れる拳に火をつけろ～",
+    "aliases": []
+  },
+  {
+    "id": 163,
+    "character": "",
+    "title": "Tank!",
+    "work": "星际牛仔",
+    "kind": "OP",
+    "cover": "/covers/163.webp?v=d9ef714da9ed",
+    "audio": "/audio/163-cb0236371d88.mp3",
+    "originalTitle": "Tank!",
+    "aliases": []
+  },
+  {
+    "id": 164,
+    "character": "",
+    "title": "名前のない怪物",
+    "work": "心理测量者",
+    "kind": "ED",
+    "cover": "/covers/164.webp?v=9add154e0531",
+    "audio": "/audio/164-db18ef05c8d5.mp3",
+    "originalTitle": "名前のない怪物",
+    "aliases": []
+  },
+  {
+    "id": 167,
+    "character": "",
+    "title": "STARTDASH!!",
+    "work": "LoveLive",
+    "kind": "IN",
+    "cover": "/covers/167.webp?v=951d0b3decf2",
+    "audio": "/audio/167-6f2297ac20db.mp3",
+    "originalTitle": "STARTDASH!!",
+    "aliases": []
+  },
+  {
+    "id": 168,
+    "character": "",
+    "title": "蒼い鳥(M@STER VERSION) ~TV ARRANGE~",
+    "work": "偶像大师",
+    "kind": "IN，ED4",
+    "cover": "/covers/168.webp?v=e25d6ce5da39",
+    "audio": "/audio/168-5af38481cea2.mp3",
+    "originalTitle": "蒼い鳥(M@STER VERSION) ~TV ARRANGE~",
+    "aliases": []
+  },
+  {
+    "id": 171,
+    "character": "",
+    "title": "Daydream cafe",
+    "work": "点兔",
+    "kind": "",
+    "cover": "/covers/171.webp?v=8159e6f4194d",
+    "audio": "/audio/171-365fb6014255.mp3",
+    "originalTitle": "Daydream cafe",
+    "aliases": []
+  },
+  {
+    "id": 172,
+    "character": "",
+    "title": "優しさの理由",
+    "work": "冰菓",
+    "kind": "OP1",
+    "cover": "/covers/172.webp?v=31ac7d720087",
+    "audio": "/audio/172-7b3bec4d4649.mp3",
+    "originalTitle": "優しさの理由",
+    "aliases": []
+  },
+  {
+    "id": 174,
+    "character": "",
+    "title": "恋は渾沌の隷也（恋は渾沌の隷也 (恋爱乃混沌之奴隶也)）",
+    "work": "潜行吧！奈亚子",
+    "kind": "OP（第二季）",
+    "cover": "/covers/174.webp?v=ebe8d79ccb03",
+    "audio": "/audio/174-ac99ecdbc64e.mp3",
+    "originalTitle": "恋は渾沌の隷也",
+    "aliases": [
+      "恋は渾沌の隷也 (恋爱乃混沌之奴隶也)"
+    ]
+  },
+  {
+    "id": 175,
+    "character": "",
+    "title": "Ring of Fortune",
+    "work": "可塑性记忆",
+    "kind": "OP",
+    "cover": "/covers/175.webp?v=f4112c4421a1",
+    "audio": "/audio/175-4dc4d3e92ded.mp3",
+    "originalTitle": "Ring of Fortune",
+    "aliases": []
+  },
+  {
+    "id": 178,
+    "character": "",
+    "title": "チキチキバンバン",
+    "work": "派对浪客诸葛孔明",
+    "kind": "OP",
+    "cover": "/covers/178.webp?v=d6804dba9850",
+    "audio": "/audio/178-b4523f3d3b84.mp3",
+    "originalTitle": "チキチキバンバン",
+    "aliases": []
+  },
+  {
+    "id": 181,
+    "character": "",
+    "title": "DREAM SOLISTER",
+    "work": "吹响吧上低音号",
+    "kind": "OP（第一季）",
+    "cover": "/covers/181.webp?v=42e4cff75099",
+    "audio": "/audio/181-5b39f66ebe0b.mp3",
+    "originalTitle": "DREAM SOLISTER",
+    "aliases": []
+  },
+  {
+    "id": 182,
+    "character": "",
+    "title": "COLORFUL BOX",
+    "work": "白箱",
+    "kind": "OP1",
+    "cover": "/covers/182.webp?v=d67f50ce5894",
+    "audio": "/audio/182-5382516341a5.mp3",
+    "originalTitle": "COLORFUL BOX",
+    "aliases": []
+  },
+  {
+    "id": 183,
+    "character": "",
+    "title": "SHINY DAYS",
+    "work": "摇曳露营△",
+    "kind": "OP（第一季）",
+    "cover": "/covers/183.webp?v=8e2a75e4edd6",
+    "audio": "/audio/183-03c323d2b564.mp3",
+    "originalTitle": "SHINY DAYS",
+    "aliases": []
+  },
+  {
+    "id": 184,
+    "character": "",
+    "title": "うまぴょい伝説",
+    "work": "赛马娘",
+    "kind": "IN",
+    "cover": "/covers/184.webp?v=3cf0c5623744",
+    "audio": "/audio/184-0c4c3a9a5880.mp3",
+    "originalTitle": "うまぴょい伝説",
+    "aliases": []
+  },
+  {
+    "id": 185,
+    "character": "",
+    "title": "ミッション！ 健・康・第・イチ",
+    "work": "工作细胞",
+    "kind": "",
+    "cover": "/covers/185.webp?v=2e05a6a6e805",
+    "audio": "/audio/185-17d42a3f80ee.mp3",
+    "originalTitle": "ミッション！ 健・康・第・イチ",
+    "aliases": []
+  },
+  {
+    "id": 186,
+    "character": "",
+    "title": "君じゃなきゃダメみたい",
+    "work": "月刊少女野崎君",
+    "kind": "OP",
+    "cover": "/covers/186.webp?v=e0092588be26",
+    "audio": "/audio/186-44103ec1eff0.mp3",
+    "originalTitle": "君じゃなきゃダメみたい",
+    "aliases": []
+  },
+  {
+    "id": 187,
+    "character": "",
+    "title": "Perfect-area complete!",
+    "work": "笨蛋，测验，召唤兽",
+    "kind": "OP（第一季）",
+    "cover": "/covers/187.webp?v=d73e76fec0de",
+    "audio": "/audio/187-95a1fae60264.mp3",
+    "originalTitle": "Perfect-area complete!",
+    "aliases": []
+  },
+  {
+    "id": 189,
+    "character": "",
+    "title": "ガヴリールの数え歌",
+    "work": "珈百璃的堕落",
+    "kind": "ED（第七话）",
+    "cover": "/covers/189.webp?v=37e8b2795ebd",
+    "audio": "/audio/189-a4e01f840de1.mp3",
+    "originalTitle": "ガヴリールの数え歌",
+    "aliases": []
+  },
+  {
+    "id": 190,
+    "character": "",
+    "title": "HYDRA",
+    "work": "OVERLORD",
+    "kind": "OP（第一季）",
+    "cover": "/covers/190.webp?v=8afde328497e",
+    "audio": "/audio/190-a354514034d2.mp3",
+    "originalTitle": "HYDRA",
+    "aliases": []
+  },
+  {
+    "id": 192,
+    "character": "",
+    "title": "Catch You Catch Me",
+    "work": "魔卡少女樱",
+    "kind": "OP1",
+    "cover": "/covers/192.webp?v=d7b0236ebc92",
+    "audio": "/audio/192-c201b378493f.mp3",
+    "originalTitle": "Catch You Catch Me",
+    "aliases": []
+  },
+  {
+    "id": 197,
+    "character": "",
+    "title": "青空のラプソディ",
+    "work": "小林家的龙女仆",
+    "kind": "OP（第一季）",
+    "cover": "/covers/197.webp?v=e4c17d6eca81",
+    "audio": "/audio/197-b5c6a325c22d.mp3",
+    "originalTitle": "青空のラプソディ",
+    "aliases": [
+      "青空のラプソディー"
+    ]
+  },
+  {
+    "id": 205,
+    "character": "",
+    "title": "ユリイカ",
+    "work": "末班列车去哪里",
+    "kind": "ED",
+    "cover": "/covers/205.webp?v=43d590a76c37",
+    "audio": "/audio/205-a95be896af94.mp3",
+    "originalTitle": "ユリイカ",
+    "aliases": []
   },
   {
     "id": 206,
-    "character": "战场原黑仪",
-    "title": "君の知らない物語",
-    "work": "化物语",
-    "kind": "ED",
-    "cover": "/covers/206.webp?v=e0e905c2b510",
-    "audio": "/audio/206.mp3"
+    "character": "",
+    "title": "Perfect Time",
+    "work": "七大罪",
+    "kind": "OP1(第一季)",
+    "cover": "/covers/206.webp?v=b39f3ba01708",
+    "audio": "/audio/206-06a1927fbd55.mp3",
+    "originalTitle": "Perfect Time",
+    "aliases": []
   },
   {
-    "id": 209,
-    "character": "界冢伊奈帆&斯雷因·特洛伊亚德",
-    "title": "aLIEz",
-    "work": "ALDNOAH.ZERO",
-    "kind": "ED2",
-    "cover": "/covers/209.webp?v=a95426216eec",
-    "audio": "/audio/209.mp3"
+    "id": 207,
+    "character": "",
+    "title": "プレパレード",
+    "work": "龙与虎",
+    "kind": "OP1",
+    "cover": "/covers/207.webp?v=470594f0cb28",
+    "audio": "/audio/207-1547bf141976.mp3",
+    "originalTitle": "プレパレード",
+    "aliases": []
+  },
+  {
+    "id": 208,
+    "character": "",
+    "title": "摩訶不思議アドベンチャー!（摩诃不思议アドベンチャー!）",
+    "work": "龙珠",
+    "kind": "OP",
+    "cover": "/covers/208.webp?v=4aa206d0c6d8",
+    "audio": "/audio/208-78a3f8e0dbef.mp3",
+    "originalTitle": "摩訶不思議アドベンチャー!",
+    "aliases": [
+      "摩诃不思议アドベンチャー!"
+    ]
   },
   {
     "id": 210,
-    "character": "及川奈砂",
-    "title": "打上花火",
-    "work": "烟花",
+    "character": "",
+    "title": "Sparkling Daydream",
+    "work": "中二病也想谈恋爱",
+    "kind": "OP(第一季)",
+    "cover": "/covers/210.webp?v=0a375b19ec51",
+    "audio": "/audio/210-219d785a16a4.mp3",
+    "originalTitle": "Sparkling Daydream",
+    "aliases": []
+  },
+  {
+    "id": 211,
+    "character": "",
+    "title": "不可思議のカルテ",
+    "work": "青春猪头少年不会梦到兔女郎学姐",
     "kind": "ED",
-    "cover": "/covers/210.webp?v=2d9d67d2a831",
-    "audio": "/audio/210.mp3"
+    "cover": "/covers/211.webp?v=5f80ebe4fb20",
+    "audio": "/audio/211-37cbc2604b96.mp3",
+    "originalTitle": "不可思議のカルテ",
+    "aliases": []
+  },
+  {
+    "id": 212,
+    "character": "",
+    "title": "トリカゴ",
+    "work": "DARLING in the FRANXX",
+    "kind": "OP1",
+    "cover": "/covers/212.webp?v=bac7e3d0a8ec",
+    "audio": "/audio/212-1f7c69e34114.mp3",
+    "originalTitle": "トリカゴ",
+    "aliases": []
+  },
+  {
+    "id": 214,
+    "character": "",
+    "title": "恋愛脳",
+    "work": "契约之吻",
+    "kind": "ED",
+    "cover": "/covers/214.webp?v=2ba0d933e5e2",
+    "audio": "/audio/214-c37ac000f6f2.mp3",
+    "originalTitle": "恋愛脳",
+    "aliases": []
+  },
+  {
+    "id": 218,
+    "character": "",
+    "title": "ムリムリ進化論",
+    "work": "恋人不行",
+    "kind": "OP",
+    "cover": "/covers/218.webp?v=300ec13537d5",
+    "audio": "/audio/218-44c646fc3d3a.mp3",
+    "originalTitle": "ムリムリ進化論",
+    "aliases": []
+  },
+  {
+    "id": 219,
+    "character": "",
+    "title": "This game",
+    "work": "游戏人生",
+    "kind": "OP",
+    "cover": "/covers/219.webp?v=6daeb8700bdc",
+    "audio": "/audio/219-62fdf2102fc7.mp3",
+    "originalTitle": "This game",
+    "aliases": []
+  },
+  {
+    "id": 221,
+    "character": "",
+    "title": "未完成ランデヴー",
+    "work": "魔法少女与恶曾是敌人",
+    "kind": "OP",
+    "cover": "/covers/221.webp?v=9cbf75c46596",
+    "audio": "/audio/221-24bd1af9cc97.mp3",
+    "originalTitle": "未完成ランデヴー",
+    "aliases": []
+  },
+  {
+    "id": 223,
+    "character": "",
+    "title": "緋色の空",
+    "work": "灼眼的夏娜",
+    "kind": "OP（兼ED/IN）",
+    "cover": "/covers/223.webp?v=d5a1034cb40e",
+    "audio": "/audio/223-58c01f1507e5.mp3",
+    "originalTitle": "緋色の空",
+    "aliases": []
   },
   {
     "id": 224,
-    "character": "岩户铃芽or椅子",
-    "title": "すずめ",
-    "work": "铃芽之旅",
+    "character": "",
+    "title": "Hello,shooting-star",
+    "work": "暗杀教室",
+    "kind": "ED",
+    "cover": "/covers/224.webp?v=e39ad3824277",
+    "audio": "/audio/224-8cc8b428d207.mp3",
+    "originalTitle": "Hello,shooting-star",
+    "aliases": []
+  },
+  {
+    "id": 225,
+    "character": "",
+    "title": "恋のうた",
+    "work": "总之就是非常可爱",
     "kind": "OP",
-    "cover": "/covers/224.webp?v=370d7c9f4d4d",
-    "audio": "/audio/224.mp3"
+    "cover": "/covers/225.webp?v=060407787050",
+    "audio": "/audio/225-37956e85f7a9.mp3",
+    "originalTitle": "恋のうた",
+    "aliases": []
   },
   {
-    "id": 271,
-    "character": "草帽一行人",
-    "title": "We are！",
-    "work": "海贼王",
-    "kind": "op1",
-    "cover": "/covers/271.webp?v=93eed9c51934",
-    "audio": "/audio/271.mp3"
+    "id": 226,
+    "character": "",
+    "title": "怪物",
+    "work": "beastars",
+    "kind": "OP",
+    "cover": "/covers/226.webp?v=f46c80ed0794",
+    "audio": "/audio/226-a5b08d87ff63.mp3",
+    "originalTitle": "怪物",
+    "aliases": []
   },
   {
-    "id": 272,
-    "character": "漩涡鸣人&宇智波佐助",
-    "title": "ブルーバード",
-    "work": "火影忍者 疾风传",
-    "kind": "op3",
-    "cover": "/covers/272.webp?v=6cf55ae3233d",
-    "audio": "/audio/272.mp3"
+    "id": 228,
+    "character": "",
+    "title": "ミカヅキ",
+    "work": "乱步奇谭",
+    "kind": "ED",
+    "cover": "/covers/228.webp?v=08cb18b253c8",
+    "audio": "/audio/228-88624819d762.mp3",
+    "originalTitle": "ミカヅキ",
+    "aliases": []
   },
   {
-    "id": 273,
-    "character": "樱木花道&流川枫",
-    "title": "世界が終わるまでは",
-    "work": "灌篮高手",
-    "kind": "op1",
-    "cover": "/covers/273.webp?v=86ceeabe35ea",
-    "audio": "/audio/273.mp3"
+    "id": 229,
+    "character": "",
+    "title": "Cras numquam scire",
+    "work": "丹特丽安的书架",
+    "kind": "OP",
+    "cover": "/covers/229.webp?v=6fb761db05a6",
+    "audio": "/audio/229-d695bc7c73f0.mp3",
+    "originalTitle": "Cras numquam scire",
+    "aliases": []
   },
   {
-    "id": 282,
-    "character": "福杰一家",
-    "title": "ミックスナッツ",
-    "work": "间谍过家家",
-    "kind": "s1OP1",
-    "cover": "/covers/282.webp?v=add715b913cd",
-    "audio": "/audio/282.mp3"
+    "id": 230,
+    "character": "",
+    "title": "ヨスガノソラ メインテーマ -遠い空へ-（飞向遥远的天空）",
+    "work": "缘之空",
+    "kind": "IN",
+    "cover": "/covers/230.webp?v=969c6b90108b",
+    "audio": "/audio/230-aedea0ec25c0.mp3",
+    "originalTitle": "ヨスガノソラ メインテーマ -遠い空へ-",
+    "aliases": [
+      "飞向遥远的天空"
+    ]
+  },
+  {
+    "id": 231,
+    "character": "",
+    "title": "木の芽風",
+    "work": "旋风管家",
+    "kind": "ED",
+    "cover": "/covers/231.webp?v=22d977f15999",
+    "audio": "/audio/231-cd40a405518d.mp3",
+    "originalTitle": "木の芽風",
+    "aliases": []
+  },
+  {
+    "id": 232,
+    "character": "",
+    "title": "STRAIGHT JET",
+    "work": "is",
+    "kind": "OP",
+    "cover": "/covers/232.webp?v=f81fd3ee5835",
+    "audio": "/audio/232-356cf62c4b8d.mp3",
+    "originalTitle": "STRAIGHT JET",
+    "aliases": []
+  },
+  {
+    "id": 233,
+    "character": "",
+    "title": "The Sore Feet Song",
+    "work": "虫师",
+    "kind": "OP",
+    "cover": "/covers/233.webp?v=91d163a13623",
+    "audio": "/audio/233-fd6165c619f0.mp3",
+    "originalTitle": "The Sore Feet Song",
+    "aliases": []
+  },
+  {
+    "id": 234,
+    "character": "",
+    "title": "Os-宇宙人",
+    "work": "电波女与青春男",
+    "kind": "OP",
+    "cover": "/covers/234.webp?v=81cab7ddd49f",
+    "audio": "/audio/234-eabf4fe02d44.mp3",
+    "originalTitle": "Os-宇宙人",
+    "aliases": []
+  },
+  {
+    "id": 235,
+    "character": "",
+    "title": "ふたりのきもちのほんとのひみつ",
+    "work": "爱杀宝贝",
+    "kind": "ED",
+    "cover": "/covers/235.webp?v=f578b3e1ca0a",
+    "audio": "/audio/235-00002edb8947.mp3",
+    "originalTitle": "ふたりのきもちのほんとのひみつ",
+    "aliases": []
+  },
+  {
+    "id": 236,
+    "character": "",
+    "title": "アタック!ギャグマンガ日和",
+    "work": "搞笑漫画日和",
+    "kind": "OP",
+    "cover": "/covers/236.webp?v=907e43caa240",
+    "audio": "/audio/236-625a07fde6e4.mp3",
+    "originalTitle": "アタック!ギャグマンガ日和",
+    "aliases": []
+  },
+  {
+    "id": 239,
+    "character": "",
+    "title": "時代を超える想い1",
+    "work": "犬夜叉",
+    "kind": "OP",
+    "cover": "/covers/239.webp?v=96666e59c45f",
+    "audio": "/audio/239-201cd89a7565.mp3",
+    "originalTitle": "時代を超える想い1",
+    "aliases": [
+      "時代を超える想い"
+    ]
+  },
+  {
+    "id": 240,
+    "character": "",
+    "title": "おどるポンポコリン（大家来跳舞）",
+    "work": "樱桃小丸子",
+    "kind": "ED",
+    "cover": "/covers/240.webp?v=13c3697bdc65",
+    "audio": "/audio/240-5fd80e4fe2e3.mp3",
+    "originalTitle": "おどるポンポコリン",
+    "aliases": [
+      "大家来跳舞"
+    ]
+  },
+  {
+    "id": 241,
+    "character": "",
+    "title": "Resuscitated Hope",
+    "work": "gosick",
+    "kind": "ED",
+    "cover": "/covers/241.webp?v=1c15e7c2f120",
+    "audio": "/audio/241-1ffd48cd754a.mp3",
+    "originalTitle": "Resuscitated Hope",
+    "aliases": []
+  },
+  {
+    "id": 243,
+    "character": "",
+    "title": "Daisy",
+    "work": "境界的彼方",
+    "kind": "ED",
+    "cover": "/covers/243.webp?v=175b95bb3299",
+    "audio": "/audio/243-6d77f47430d8.mp3",
+    "originalTitle": "Daisy",
+    "aliases": []
+  },
+  {
+    "id": 245,
+    "character": "",
+    "title": "ミチノチモシーキミノキモチ",
+    "work": "路上的猫尾草",
+    "kind": "IN",
+    "cover": "/covers/245.webp?v=8fa0751e360b",
+    "audio": "/audio/245-be8bcc2f10e0.mp3",
+    "originalTitle": "ミチノチモシーキミノキモチ",
+    "aliases": []
+  },
+  {
+    "id": 246,
+    "character": "",
+    "title": "花に亡霊",
+    "work": "想哭的我带上了猫的面具",
+    "kind": "ED（主题曲）",
+    "cover": "/covers/246.webp?v=80612c893f38",
+    "audio": "/audio/246-c81f3242c5a5.mp3",
+    "originalTitle": "花に亡霊",
+    "aliases": []
+  },
+  {
+    "id": 247,
+    "character": "",
+    "title": "いつも何度でも",
+    "work": "千与千寻",
+    "kind": "ED",
+    "cover": "/covers/247.webp?v=3f483b54fb1f",
+    "audio": "/audio/247-49c9564f7db6.mp3",
+    "originalTitle": "いつも何度でも",
+    "aliases": []
   }
 ]

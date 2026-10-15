@@ -1,6 +1,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+import hashlib
 from pathlib import Path
 import subprocess
 import unicodedata
@@ -9,13 +10,6 @@ import imageio_ffmpeg
 from mutagen import File
 
 ROOT = Path(__file__).resolve().parents[1]
-ALIASES = {
-    16: 'You (Vocal Version)', 101: 'YOASOBI - 怪物',
-    39: 'bios', 55: 'ふわふわ时间', 60: '光るなら',
-    82: 'CHA-LA HEAD-CHA-LA', 94: '紅蓮華', 134: '白金ディスコ',
-    151: '運命のルーレット廻して', 156: '回レ', 271: 'ウィーアー',
-    273: '世界が終るまでは',
-}
 
 
 def normalized(value):
@@ -24,16 +18,17 @@ def normalized(value):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Match and compress the first 60 seconds of the curated songs.')
+    parser = argparse.ArgumentParser(description='Match and compress the first 40 seconds of the current library.')
     parser.add_argument('source', type=Path)
     parser.add_argument('--check-only', action='store_true')
+    parser.add_argument('--bitrate', default='64k', choices=['64k', '96k'])
     args = parser.parse_args()
     songs = json.loads((ROOT / 'src/songs.json').read_text(encoding='utf-8'))
     files = sorted(p for p in args.source.iterdir() if p.suffix.lower() in {'.mp3', '.flac', '.m4a', '.ogg', '.wav'})
     matches = []
     used = set()
     for song in songs:
-        needle = normalized(ALIASES.get(song['id'], song['title']))
+        needle = normalized(song['title'])
         candidates = [p for p in files if needle in normalized(p.stem)]
         if len(candidates) != 1:
             raise ValueError(f'{song["id"]}: {song["title"]}: expected one match, found {candidates}')
@@ -42,8 +37,8 @@ def main():
             raise ValueError(f'Duplicate source: {source}')
         used.add(source)
         duration = File(source).info.length
-        if duration < 60:
-            raise ValueError(f'{source.name}: only {duration:.2f}s, requires at least 60s')
+        if duration < 40:
+            raise ValueError(f'{source.name}: only {duration:.2f}s, requires at least 40s')
         matches.append(dict(id=song['id'], title=song['title'], source=source.name,
                             source_seconds=round(duration, 3), source_bytes=source.stat().st_size))
     unmatched = [p.name for p in files if p not in used]
@@ -62,14 +57,18 @@ def main():
         result = subprocess.run([
             ffmpeg, '-hide_banner', '-loglevel', 'error', '-y',
             '-i', str(args.source / match['source']), '-map', '0:a:0', '-vn',
-            '-t', '60', '-af', 'atrim=duration=60,loudnorm=I=-16:TP=-1.5:LRA=11',
-            '-ar', '44100', '-ac', '2', '-c:a', 'libmp3lame', '-b:a', '96k',
+            '-t', '40', '-af', 'atrim=duration=40,loudnorm=I=-16:TP=-1.5:LRA=11',
+            '-ar', '44100', '-ac', '2', '-c:a', 'libmp3lame', '-b:a', args.bitrate,
             '-threads', '1', '-map_metadata', '-1', str(output),
         ], capture_output=True, text=True, encoding='utf-8', errors='replace')
         if result.returncode:
             raise RuntimeError(f'{match["source"]}: {result.stderr}')
+        revision = hashlib.sha256(output.read_bytes()).hexdigest()[:12]
+        renamed = target / f'{match["id"]}-{revision}.mp3'
+        output.replace(renamed)
+        output = renamed
         info = File(output).info
-        if not 59.9 <= info.length <= 60.1:
+        if not 39.9 <= info.length <= 40.1:
             raise ValueError(f'Unexpected output duration: {output}: {info.length}')
         match.update(audio=f'/audio/{output.name}', output_seconds=round(info.length, 3),
                      output_bytes=output.stat().st_size, bitrate=info.bitrate)

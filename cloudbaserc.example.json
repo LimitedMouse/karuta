@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.cloudbase.net/cli/cloudbaserc.schema.json",
+  "envId": "YOUR-CLOUDBASE-ENV-ID",
+  "functionRoot": "output/cloudbase",
+  "functions": [{
+    "name": "karuta-api",
+    "runtime": "Nodejs20.19",
+    "handler": "index.main",
+    "timeout": 3,
+    "memorySize": 256,
+    "installDependency": true,
+    "envVariables": {
+      "ALLOWED_ORIGINS": "https://www.bilibili.com,https://www.bilibilitoy.com",
+      "AUDIO_BASE_URL": "https://www.bilibilitoy.com/toy/karuta/"
+    }
+  }]
+}
