@@ -14,6 +14,7 @@ export interface RoomDocument {
   expiresAt: number;
 }
 export interface RoomStore {
+  cleanupExpired?(): Promise<void>;
   transaction<T>(code: string, fn: (doc: RoomDocument | undefined) => Promise<{ doc?: RoomDocument; result: T }>): Promise<T>;
   get(code: string): Promise<RoomDocument | undefined>;
 }
@@ -60,10 +61,11 @@ function clean<T>(value: T): T {
   return JSON.parse(JSON.stringify(value));
 }
 export async function createRoom(store: RoomStore) {
+  await store.cleanupExpired?.();
   for (let attempt = 0; attempt < 5; attempt++) {
     const code = randomRoomCode();
     const result = await store.transaction(code, async existing => {
-      if (existing) return { result: false };
+      if (existing && existing.expiresAt > Date.now()) return { result: false };
       const { room } = await restore();
       await room.init(code);
       const now = Date.now();

@@ -1,9 +1,9 @@
 # CloudBase 轮询对战试验
 
-腾讯云后端已部署到上海免费体验环境 `liyun-d3gdm8fpk85e52fcd`，使用文档数据库和 HTTP 云函数。Toy 正式版是否已切换以最新提交结果为准；原 Cloudflare 后端继续保留。
+2026-12-18 已迁至上海环境 `fyy-d4g709smpdd75d444`（个人版），使用 PostgreSQL 的 pgdoc 文档兼容插件和 HTTP 云函数。旧环境已到期，未迁移旧房间。Toy 正式版需要通过审核才能切换。原 Cloudflare 后端继续保留。
 
-接口地址：`https://liyun-d3gdm8fpk85e52fcd-1320766771.ap-shanghai.app.tcloudbase.com/api/health`。
-集合 `karuta_rooms` 使用 ADMINONLY 权限，函数 `karuta-api` 为 256 MB、3 秒，未开启超额付费。
+接口地址：`https://fyy-d4g709smpdd75d444-1320766771.ap-shanghai.app.tcloudbase.com/api/health`。
+集合 `karuta_rooms` 使用 ADMINONLY 权限，函数 `karuta-api` 为 256 MB、3 秒。迁移未调整计费配置。
 
 ## 本地运行
 
@@ -24,7 +24,7 @@ npm run build:cloudbase
 ## 创建免费环境
 
 1. 登录 https://tcb.cloud.tencent.com/dev ，按购买页的说明领取免费体验兑换码并创建环境。
-2. 选择支持文档数据库的环境，数据库使用 **CloudBase 文档型数据库（NoSQL）**，不要选择 PostgreSQL。记录环境 ID 和地域。
+2. 使用 CloudBase 文档型数据库，或在纯 PostgreSQL 环境确认影响范围后启用 pgdoc。插件会接管整个环境的文档请求。记录环境 ID 和地域。
 3. 在数据库中创建集合 `karuta_rooms`。客户端权限设为不可读、不可写；只有服务端 SDK 访问。文档包含尚未揭晓的答案，不能开放客户端直接读取。
 4. 将 `cloudbaserc.example.json` 复制为 `cloudbaserc.json`，替换 `envId`。免费版配置为 256 MB、3 秒；不启用预置并发、不升级付费套餐。
 5. 构建工具会将 `public/audio/` 的音频一起放入函数包。HTTP 服务直接读本地音频，不依赖 Toy 音频源；`AUDIO_BASE_URL` 仅供备用事件入口使用。
@@ -73,7 +73,7 @@ VITE_POLL_INTERVAL_MS=1000
 - 每次连接携带独立 UUID；同一身份重新加入后，旧页面的查询和操作返回 409，停止自动重连。心跳过期返回 401，前端重新加入。退出也使用同一操作 ID 重试，响应丢失不会恢复已退出的席位。
 - 新对局生成 `matchId`，新前端的抢答和 SKIP 同时检查对局与回合，防止重置后上一局的延迟操作计入新局。旧前端缺少 `matchId` 时暂时兼容。
 - 对局音频保持随机临时 URL，函数先验证房间和回合有效性，再读取随包部署的音频，避免公开当前曲目 ID。40 秒立体声音频为 64 kbps MP3，约 320 KB；原先为 96 kbps、约 721 KB。省掉每轮从 Toy 回源下载，原前端也能通过同样的临时 URL 读取压缩音频。HTTP 和备用事件入口均读取本地随包音频，并缓存最近八首；同时下载合并读取，不依赖 Toy 回源。
-- 房间逻辑有效期为最近活动后 24 小时，过期接口拒绝访问。真实环境已配置 `expireDate_ttl` 索引并验证自动删除；新版存储适配已部署，写入 BSON Date 日期字段，9 个旧房间已按原过期时间补齐字段。详见 [检查记录](REVIEW.md)。
+- 房间逻辑有效期为最近活动后 24 小时，过期接口拒绝访问。旧环境使用 `expireDate_ttl`，新环境 pgdoc 不支持 TTL 索引。现在建房时按 `expiresAt` 清理已过期记录，每个函数实例最多每 5 分钟清理一次。无人建房时记录会留到下一次清理，过期房号可以在事务中直接复用。
 
 ## 免费额度与计费
 

@@ -4,7 +4,19 @@ import type { RoomDocument, RoomStore } from "./service";
 export function cloudStore(): RoomStore {
   const app = cloudbase.init({ env: process.env.CLOUDBASE_ENV_ID || cloudbase.SYMBOL_CURRENT_ENV });
   const db = app.database();
+  let nextCleanup = 0;
   return {
+    async cleanupExpired() {
+      // pgdoc does not support TTL indexes. Sweep only on room creation.
+      const now = Date.now();
+      if (now < nextCleanup) return;
+      nextCleanup = now + 300_000;
+      try {
+        await db.collection("karuta_rooms").where({ expiresAt: db.command.lte(now) }).remove();
+      } catch (error) {
+        console.warn("Expired room cleanup failed", error);
+      }
+    },
     async transaction(code, fn) {
       return db.runTransaction(async (transaction: {
         collection(name: string): { doc(id: string): {

@@ -10,6 +10,26 @@ const bundle = await build({ entryPoints: ["cloudbase/store.ts"], bundle: true, 
   } }] });
 const { cloudStore } = await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString("base64")}`);
 
+test("room cleanup filters by expiry and skips repeated sweeps", async () => {
+  const start = Date.now();
+  const filters = [];
+  globalThis.__karutaTestDb = {
+    command: { lte: value => ({ lte: value }) },
+    collection(name) {
+      assert.equal(name, "karuta_rooms");
+      return { where: filter => ({ async remove() { filters.push(filter); } }) };
+    },
+  };
+  try {
+    const store = cloudStore();
+    await store.cleanupExpired();
+    await store.cleanupExpired();
+    assert.equal(filters.length, 1);
+    const cutoff = filters[0].expiresAt.lte;
+    assert.ok(cutoff >= start && cutoff <= Date.now());
+  } finally { delete globalThis.__karutaTestDb; }
+});
+
 test("CloudBase adapter strips reserved _id and writes only inside runTransaction", async () => {
   const raw = { _id: "1234", version: 1, expiresAt: Date.now() + 86400000 };
   let written;
